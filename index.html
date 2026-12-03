@@ -64,7 +64,7 @@ h3{font-size:24px}
 .dots i.on{background:#fff}
 .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end;padding-block:clamp(28px,4vw,56px)}
 .intro p{margin:0;color:var(--soft);font-size:17px;max-width:62ch}
-.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding-bottom:clamp(32px,5vw,72px)}
+.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:clamp(32px,5vw,72px)}
 .card{text-decoration:none;display:block}
 .card .stage{aspect-ratio:3/4;border-radius:14px}
 .card b{display:block;margin-top:8px;font-weight:500}
@@ -98,14 +98,20 @@ details p,details ul{margin:10px 0 0;color:var(--soft)}
 .pn .stage{width:70px;height:90px;border-radius:10px;flex:none}
 .pn small{display:block;color:var(--soft)}
 /* visit */
-.visit{background:#2a1d17;color:#f3ebe4}
+.visit{background:#141414;color:#f2f0ec}
 .visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:28px;padding-block:clamp(36px,5vw,64px)}
-.visit p{margin:8px 0 0;color:#cdbdb2}
+.visit p{margin:8px 0 0;color:#c9c6c0}
 .note{font-size:14px;color:#a89a90;padding-block:0 28px}
 dialog{border:0;border-radius:18px;padding:24px;max-width:min(440px,calc(100% - 32px));background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(20,12,8,.5)}
 dialog pre{white-space:pre-wrap;background:var(--panel);padding:14px;border-radius:10px;font:15px/1.5 Jost,sans-serif;margin:14px 0}
 .hide{display:none}
+.stage .model.close{bottom:0;height:80%}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.photos button{padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4;background:var(--panel)}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+#lb{max-width:min(720px,calc(100% - 32px));padding:12px;cursor:zoom-out}
+#lb img{display:block;max-height:80svh;margin:0 auto;border-radius:10px}
 @media(max-width:860px){.piece{grid-template-columns:minmax(0,1fr)}.piece .main{position:relative;top:0;height:72svh;min-height:480px}.intro{grid-template-columns:minmax(0,1fr)}.visit .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.slide{height:76svh;min-height:540px}.cap{bottom:84px}.ctrl{bottom:20px}.stage .tag{display:none}.acts{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.slide.in .model{animation:none}.reel{scroll-behavior:auto}}
@@ -126,35 +132,35 @@ dialog pre{white-space:pre-wrap;background:var(--panel);padding:14px;border-radi
   <div><h3>Store</h3><p>Shop 12, Riverside Arcade<br>Mon–Fri 9:00–18:00 · Sat 9:00–15:00</p></div>
   <div><h3>Orders</h3><p>WhatsApp 555 0142<br>Delivery within the city in 1–2 days</p></div>
 </div>
-<div class="wrap note">Sample site for review. One supplied photo was cut out and recoloured to stand in for separate pieces; names, prices, address and number are placeholders.</div>
+<div class="wrap note">Sample site for review. The shop scene is a rendered mock-up and the models are cut from the supplied shoot photos; names, prices, sizes, address and number are placeholders.</div>
 </section>
 
+<dialog id="lb" aria-label="Photo"><img id="lb-img" alt="Shoot photo"><p style="margin:10px 0 0;color:var(--soft);font-size:14px">Tap anywhere to close</p></dialog>
 <dialog id="order"><h3 id="o-h">Order on WhatsApp</h3><pre id="o-msg"></pre><p style="margin:0 0 14px;color:var(--soft)">On the live site this button opens WhatsApp with the message ready to send.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="o-copy">Copy message</button><button class="btn ghost" id="o-close">Close</button></div></dialog>
 
 <script>
 {
 const P=[
- {id:'blush',c:'Blush',hex:'#e48fbd',wall:'#e9d3c8',p:68,d:'Our signature in the soft pink that started it all. A buttoned halter bodice meets five cascading tiers that move with every step.'},
- {id:'sage',c:'Sage',hex:'#8fb89a',wall:'#dcd8c6',p:68,d:'The same easy silhouette in a quiet garden green. Made for long lunches, garden weddings and Sunday afternoons.'},
- {id:'lilac',c:'Lilac',hex:'#a996d8',wall:'#e2d6d8',p:68,d:'A cool lavender that glows in evening light. Pair it with silver jewellery and a strappy heel.'},
- {id:'butter',c:'Butter',hex:'#ecd77a',wall:'#e8d9c2',p:68,d:'Sunshine yellow with a soft, buttery finish. The tiers catch the light so the dress looks different from every angle.'},
- {id:'cobalt',c:'Cobalt',hex:'#2f55c4',wall:'#d9d2cb',p:72,d:'A bold, saturated blue for when you want to be seen first. Our most-asked-for colour for events.'},
- {id:'noir',c:'Noir',hex:'#2a2a2e',wall:'#d8c9bb',p:72,d:'The little black dress, made long. Dress it up with gold or keep it simple with flats.'},
- {id:'terracotta',c:'Terracotta',hex:'#c4673f',wall:'#ead2bf',p:72,d:'A warm, earthy rust that loves sunlight and bare shoulders. Limited run.'}
+ {id:'pink-tiered-dress',name:'Tiered Halter Dress',c:'Blush pink',cat:'Dresses',img:'blush',mode:'full',p:68,sz:['XS','S','M','L','XL'],photos:['photo-dress'],
+  d:'A buttoned halter bodice meets five cascading tiers that move with every step. Soft, feminine and made for day-to-evening.',
+  det:['Halter neck, fastens behind the neck','Five-button fitted bodice','Five-tier maxi skirt, ankle length'],fab:'Lightweight woven crepe. Cool hand wash, hang to dry, warm iron on the reverse.'},
+ {id:'navy-studded-suit',name:'Studded Double-Breasted Suit',c:'Navy',cat:'Suits',img:'suit',mode:'close',p:180,sz:['46','48','50','52','54'],photos:['photo-suit-1','photo-suit-2'],
+  d:'A sharp navy double-breasted suit edged in silver studs along the peak lapels and front opening. Worn open-necked for evenings out, or with a shirt for the big occasion.',
+  det:['Double-breasted jacket with peak lapels','Silver stud trim on lapels and front edge','Contrast pocket square detail','Slim matching trousers'],fab:'Textured suiting with a soft sheen. Dry clean only; steam to refresh.'},
+ {id:'red-collar-set',name:'Collar Waistcoat Set',c:'Red',cat:'Two-piece sets',img:'red',mode:'close',p:95,sz:['XS','S','M','L','XL'],photos:['photo-red'],
+  d:'A sleeveless red waistcoat with a wide white collar and a belted waist, paired with matching trousers. Polished enough for the office, bold enough for a celebration.',
+  det:['Sleeveless waistcoat with wide contrast collar','Self belt with gold buttons','Front flap pockets','Matching high-waist trousers'],fab:'Mid-weight suiting. Cool machine wash inside out, warm iron.'}
 ];
-const NAME='Tiered Halter Dress',SZ=['XS','S','M','L','XL'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-
-
-const stage=(p,cls='',extra='')=>`<div class="stage ${cls}"><div class="room"><img class="bg" src="img/shop.jpg" alt=""><div class="glow"></div><img class="model" src="img/${p.id}.webp" alt="${esc(NAME+' in '+p.c)}" loading="lazy"></div>${extra}</div>`;
+const stage=(p,cls='',extra='')=>`<div class="stage ${cls}"><div class="room"><img class="bg" src="img/shop.jpg" alt="">${p.mode==='full'?'<div class="glow"></div>':''}<img class="model ${p.mode}" src="img/${p.img}.webp" alt="${esc(p.name+', '+p.c)}" loading="lazy"></div>${extra}</div>`;
 const V=document.getElementById('view');
 let timer=null,size={};
 function home(){
  V.innerHTML=`<section class="look" aria-label="Lookbook"><div class="dots">${P.map((p,i)=>`<i data-i="${i}"></i>`).join('')}</div>
- <div class="reel" id="reel" tabindex="0">${P.map((p,i)=>`<div class="slide" data-i="${i}">${stage(p)}<div class="cap"><h2>${NAME}</h2><p>${p.c} · <span class="price">$${p.p}</span></p><a class="btn" href="#${p.id}">View this piece</a></div></div>`).join('')}</div>
+ <div class="reel" id="reel" tabindex="0">${P.map((p,i)=>`<div class="slide" data-i="${i}">${stage(p)}<div class="cap"><h2>${p.name}</h2><p>${p.c} · <span class="price">$${p.p}</span></p><a class="btn" href="#${p.id}">View this piece</a></div></div>`).join('')}</div>
  <div class="ctrl"><button id="prev" aria-label="Previous piece">←</button><button id="play" aria-label="Pause">❚❚</button><button id="next" aria-label="Next piece">→</button></div></section>
- <div class="wrap intro"><h1>The Tiered Halter collection, seven colours</h1><p>Each piece has its own page, photographed in the store so you see it the way you would on the shop floor. Tap any colour to see it up close, choose your size and order straight to WhatsApp.</p></div>
- <div class="wrap rail" id="pieces">${P.map(p=>`<a class="card" href="#${p.id}">${stage(p)}<b>${p.c}</b><span>$${p.p}</span></a>`).join('')}</div>`;
+ <div class="wrap intro"><h1>Authentic style, one piece at a time</h1><p>Every piece has its own page, shown in the light frame on our shop floor, with the photos from its shoot. Choose your size and order straight to WhatsApp, or book a fitting in store.</p></div>
+ <div class="wrap rail" id="pieces">${P.map(p=>`<a class="card" href="#${p.id}">${stage(p)}<b>${p.name}</b><span>${p.c} · $${p.p}</span></a>`).join('')}</div>`;
  const R=document.getElementById('reel'),sl=[...R.children],dots=[...document.querySelectorAll('.dots i')];
  let cur=0,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches;
  const go=i=>{cur=(i+P.length)%P.length;R.scrollTo({left:cur*R.clientWidth})};
@@ -172,30 +178,32 @@ function home(){
 }
 function piece(p){
  const i=P.indexOf(p),pr=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length],sz=size[p.id]||'';
- const shot=(pos,lbl)=>`<div role="img" aria-label="${lbl}" style="background-color:#ece9e4;background-image:url(img/${p.id}.webp);background-position:${pos}"></div>`;
- V.innerHTML=`<div class="wrap piece" style="--acc:${p.hex}">
+ V.innerHTML=`<div class="wrap piece">
   ${stage(p,'main',`<div class="tag">Piece ${i+1} of ${P.length} · in the light frame at the Riverside store</div>`)}
   <div class="info">
-   <p class="crumb"><a href="#">Lookbook</a> / <a href="#pieces">Dresses</a> / ${p.c}</p>
-   <h1>${NAME} in ${p.c}</h1>
+   <p class="crumb"><a href="#">Lookbook</a> / <a href="#pieces">${p.cat}</a> / ${p.name}</p>
+   <h1>${p.name}</h1>
    <span class="price">$${p.p}</span>
    <p>${p.d}</p>
    <div class="lbl">Colour <span>${p.c}</span></div>
-   <div class="sw">${P.map(q=>`<a href="#${q.id}" class="${q===p?'on':''}" style="background:${q.hex}" aria-label="${q.c}" title="${q.c}"></a>`).join('')}</div>
    <div class="lbl">Size <span id="szl">${sz||'Choose a size'}</span></div>
-   <div class="sizes">${SZ.map(z=>`<button data-z="${z}" aria-pressed="${z===sz}">${z}</button>`).join('')}</div>
+   <div class="sizes">${p.sz.map(z=>`<button data-z="${z}" aria-pressed="${z===sz}">${z}</button>`).join('')}</div>
    <div class="acts"><button class="btn" id="buy">Order on WhatsApp</button><button class="btn ghost" id="fit">Book a fitting</button></div>
-   <div class="close">${shot('50% 18%','Bodice and buttons')}${shot('50% 62%','The tiers')}${shot('50% 100%','Hem and length')}</div>
-   <details open><summary>Details</summary><ul><li>Halter neck, fastens behind the neck</li><li>Five-button fitted bodice</li><li>Five-tier maxi skirt, ankle length</li></ul></details>
-   <details><summary>Fabric and care</summary><p>Lightweight woven crepe. Cool hand wash, hang to dry, warm iron on the reverse.</p></details>
+   <div class="lbl">From the shoot <span>${p.photos.length} photo${p.photos.length>1?'s':''}</span></div>
+   <div class="photos">${p.photos.map((f,k)=>`<button data-f="${f}" aria-label="Open photo ${k+1}"><img src="img/${f}.jpg" alt="${esc(p.name)}, photo ${k+1}" loading="lazy"></button>`).join('')}</div>
+   <details open><summary>Details</summary><ul>${p.det.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+   <details><summary>Fabric and care</summary><p>${p.fab}</p></details>
    <details><summary>Delivery and exchanges</summary><p>City delivery in 1–2 days. Exchange any unworn piece within 7 days in store.</p></details>
   </div></div>
-  <div class="wrap pn"><a href="#${pr.id}">${stage(pr)}<span><small>Previous</small>${pr.c}</span></a><a href="#${nx.id}">${stage(nx)}<span><small>Next</small>${nx.c}</span></a></div>`;
+  <div class="wrap pn"><a href="#${pr.id}">${stage(pr)}<span><small>Previous</small>${pr.name}</span></a><a href="#${nx.id}">${stage(nx)}<span><small>Next</small>${nx.name}</span></a></div>`;
  V.querySelectorAll('.sizes button').forEach(b=>b.onclick=()=>{size[p.id]=b.dataset.z;V.querySelectorAll('.sizes button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('szl').textContent=b.dataset.z});
+ V.querySelectorAll('.photos button').forEach(b=>b.onclick=()=>{document.getElementById('lb-img').src=`img/${b.dataset.f}.jpg`;LB.showModal()});
  const open=(h,m)=>{document.getElementById('o-h').textContent=h;document.getElementById('o-msg').textContent=m;D.showModal()};
- document.getElementById('buy').onclick=()=>open('Order on WhatsApp',`Hi JanJam, I'd like to order the ${NAME} in ${p.c}, size ${size[p.id]||'(to confirm)'}. Price $${p.p}.`);
- document.getElementById('fit').onclick=()=>open('Book a fitting',`Hi JanJam, I'd like to try on the ${NAME} in ${p.c}${size[p.id]?', size '+size[p.id]:''} at the store. When can I come in?`);
+ document.getElementById('buy').onclick=()=>open('Order on WhatsApp',`Hi JanJam, I'd like to order the ${p.name} in ${p.c}, size ${size[p.id]||'(to confirm)'}. Price $${p.p}.`);
+ document.getElementById('fit').onclick=()=>open('Book a fitting',`Hi JanJam, I'd like to try on the ${p.name} in ${p.c}${size[p.id]?', size '+size[p.id]:''} at the store. When can I come in?`);
 }
+const LB=document.getElementById('lb');
+LB.onclick=()=>LB.close();
 const D=document.getElementById('order');
 document.getElementById('o-close').onclick=()=>D.close();
 document.getElementById('o-copy').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('o-msg').textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Select the text to copy'}setTimeout(()=>e.target.textContent='Copy message',1800)};
@@ -203,7 +211,7 @@ function route(){
  clearInterval(timer);
  const h=location.hash.slice(1),p=P.find(x=>x.id===h);
  document.getElementById('n-home').classList.toggle('on',!p&&h!=='pieces'&&h!=='visit-us');
- if(p){piece(p);document.title=`${p.c} Halter Dress · JanJam`;scrollTo(0,0)}
+ if(p){piece(p);document.title=`${p.name} · JanJam`;scrollTo(0,0)}
  else{if(!document.getElementById('reel'))home();document.title='JanJam Catalogue';if(h)document.getElementById(h)?.scrollIntoView();else scrollTo(0,0)}
 }
 addEventListener('hashchange',route);route();
