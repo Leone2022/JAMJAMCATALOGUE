@@ -11,7 +11,7 @@
 <style>
 /* VOICE occasion: a Harare fashion house at night, hushed and luxurious
    IDEA the showroom floor: every look is a real photo mounted in a glowing white light frame, like the reference display
-   PICTURE a dark gallery of lit frames you walk past; the frame in front glows and its photo slowly comes alive
+   PICTURE three switchable showrooms: big screen (blurred scene, framed photo, big title), showroom walk (row of lit frames), shop floor (cut-outs standing in a rendered lit frame)
    COLOUR near-black room, warm white light, ivory frames; each piece lends one small swatch of its own colour
    TYPE Cinzel (the logo's lettering) for names, Jost light for text
    LAYOUT home: the showroom walk fills the first screen, caption under the lit frame; piece page: frame left, details right; phone: frame, then details */
@@ -53,30 +53,80 @@ nav a.wa:hover{background:#fff}
 .ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 26px 4px rgba(255,248,232,.5),inset 0 22px 30px -10px rgba(255,250,240,.35);pointer-events:none}
 @keyframes on{0%{opacity:0}12%{opacity:.9}18%{opacity:.15}30%{opacity:1}100%{opacity:var(--g,1)}}
 @keyframes kb{from{transform:scale(1.14) translateY(2%)}to{transform:scale(1) translateY(0)}}
-/* showroom walk */
-.walk{padding:64px 0 24px}
-.reel{position:relative;display:flex;gap:clamp(18px,4vw,64px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px calc(50% - var(--fw)/2) 120px;--fw:min(calc(54svh*.8),74vw,440px)}
+/* shared slideshow parts */
+.show{position:relative}
+.reel{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
+.prog{position:absolute;top:22px;left:max(4vw,16px);display:flex;gap:6px;width:min(360px,60vw);z-index:5}
+.prog i{flex:1;height:2px;background:rgba(255,255,255,.22);overflow:hidden;border-radius:2px}
+.prog i b{display:block;height:100%;width:0;background:var(--light)}
+.prog i.done b{width:100%}
+.prog i.run b{animation:fill 6s linear forwards}
+.paused .prog i.run b{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.ctrl{position:absolute;left:max(4vw,16px);bottom:28px;display:flex;gap:8px;z-index:5}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid #5a5650;background:rgba(11,11,12,.6);cursor:pointer;font-size:17px}
+.ctrl button:hover{border-color:var(--ink)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;height:min(calc(100svh - 120px),860px);min-height:560px;overflow:hidden;isolation:isolate}
+/* view 1: big screen */
+.big{background:#000}
+.amb{position:absolute;inset:-6%;width:112%;height:112%;max-width:none;object-fit:cover;filter:blur(26px) brightness(.42) saturate(1.15);z-index:-2}
+.big .slide::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,9,.88) 0,rgba(8,8,9,.55) 42%,rgba(8,8,9,.1) 70%),linear-gradient(transparent 70%,rgba(8,8,9,.85))}
+.big .slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;z-index:-1;background:linear-gradient(rgba(255,255,255,.05),transparent 40%);border-top:1px solid rgba(255,255,255,.07)}
+.sin{height:100%;max-width:1240px;margin:0 auto;padding:clamp(56px,7vh,84px) max(4vw,16px) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:center}
+.sin .frame{height:calc(min(calc(100svh - 120px),860px) - clamp(140px,20vh,190px))}
+.sin .ph{height:100%;width:auto;aspect-ratio:4/5}
+.big .slide.on .ph img{animation:kb 9s ease-out both}
+.big .slide .frame::after{animation:none;opacity:0}
+.big .slide.on .frame::after{animation:on 1.6s ease-out both}
+.cap{padding-bottom:40px}
+.cap .n{color:var(--soft);font-size:15px;margin:0 0 14px}
+.cap h2{font-size:clamp(38px,5.6vw,76px);line-height:1.02}
+.cap p.m{margin:16px 0 26px;color:#d9d4cc;font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.slide.on .cap>*{animation:fade .8s ease both}
+.slide.on .cap>*:nth-child(2){animation-delay:.1s}
+.slide.on .cap>*:nth-child(3){animation-delay:.2s}
+.slide.on .cap>*:nth-child(4){animation-delay:.3s}
+/* view 2: showroom walk */
+.walk{padding:64px 0 90px}
+.walk .prog{top:44px;left:50%;transform:translateX(-50%);width:min(320px,60vw)}
+.walk .reel{gap:clamp(18px,4vw,64px);padding:10px calc(50% - var(--fw)/2) 120px;--fw:min(calc(48svh*.8),74vw,420px)}
 .item{position:relative;flex:0 0 var(--fw);scroll-snap-align:center;text-decoration:none;--d:1}
 .item .frame{transform:scale(calc(1 - var(--d)*.2));opacity:calc(1 - var(--d)*.5);--g:calc(1 - var(--d)*.85)}
 .item.on .ph img{animation:kb 9s ease-out both}
-.capt{position:relative;margin-top:-34px;text-align:center;padding:0 16px 34px;min-height:150px}
+.capt{position:relative;margin-top:-34px;text-align:center;padding:0 16px 10px;min-height:150px}
 .capt h2{font-size:clamp(24px,3vw,36px)}
 .capt p{margin:6px 0 16px;color:var(--soft)}
-.capt .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.capt .row{justify-content:center}
 .fade{animation:fade .6s ease both}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.prog{position:absolute;top:44px;left:50%;transform:translateX(-50%);display:flex;gap:6px;width:min(320px,60vw);z-index:3}
-.prog i{flex:1;height:2px;background:rgba(255,255,255,.2);overflow:hidden;border-radius:2px}
-.prog i b{display:block;height:100%;width:0;background:var(--light)}
-.prog i.done b{width:100%}
-.prog i.run b{animation:fill 5s linear forwards}
-.paused .prog i.run b{animation-play-state:paused}
-@keyframes fill{to{width:100%}}
-.ctrl{position:absolute;top:42%;left:0;right:0;display:flex;justify-content:space-between;padding:0 max(3vw,12px);pointer-events:none;z-index:4}
-.ctrl button{pointer-events:auto;width:48px;height:48px;border-radius:50%;border:1px solid #4a4743;background:rgba(11,11,12,.6);cursor:pointer;font-size:18px}
-.ctrl button:hover{border-color:var(--ink)}
-.pp{position:absolute;top:30px;right:max(3vw,12px);z-index:4;width:44px;height:44px;border-radius:50%;border:1px solid #4a4743;background:rgba(11,11,12,.6);cursor:pointer}
+.walk .ctrl{left:50%;transform:translateX(-50%);bottom:24px}
+/* view 3: shop floor */
+.floor{background:#26272b}
+.st3{position:absolute;inset:0;overflow:hidden;container-type:size}
+.rm3{position:absolute;left:50%;top:50%;width:max(100cqw,160cqh);height:max(100cqh,62.5cqw);transform:translate(-50%,-50%)}
+.rm3 .bg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.rm3 .glow{position:absolute;left:50%;bottom:14.6%;width:24%;height:3.2%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent)}
+.rm3 .model{position:absolute;left:50%;bottom:15.4%;height:64.5%;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 0 18px rgba(255,250,235,.35))}
+.rm3 .model.close{bottom:0;height:80%}
+.floor .slide.on .model{animation:walkin .9s ease-out both}
+@keyframes walkin{from{transform:translateX(-30%);opacity:0}to{transform:translateX(-50%);opacity:1}}
+.card3{position:absolute;left:max(4vw,16px);bottom:max(5vw,28px);z-index:2;background:rgba(255,255,255,.95);color:#141414;border-radius:16px;padding:20px 22px;width:min(360px,calc(100% - 32px))}
+.card3 h2{font-size:clamp(24px,2.6vw,32px)}
+.card3 p{margin:6px 0 14px;color:#5b5750}
+.card3 .ghost{border-color:#c9c4bc;color:#141414}
+.card3 .wa{background:#141414;color:#fff}
+.floor .ctrl{left:auto;right:max(4vw,16px)}
+.floor .prog i{background:rgba(255,255,255,.4)}
+/* design switcher */
+.views{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;padding:6px 12px;background:#0b0b0c;border-bottom:1px solid var(--line);white-space:nowrap}
+.views span{font-size:13px;color:var(--soft);padding:0 8px 0 10px}
+.views a{text-decoration:none;font-size:14px;padding:9px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.views a[aria-current=true]{background:var(--light);color:#141210;font-weight:500}
+.views a:hover:not([aria-current=true]){background:#2a2927}
+.views a small{font-size:14px;margin-left:6px}
+body.piecepage .views{display:none}
 /* story band */
 .story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);padding-block:clamp(48px,7vw,100px);align-items:end}
 .story p{margin:0;color:var(--soft);font-size:17px;max-width:60ch}
@@ -131,7 +181,9 @@ dialog::backdrop{background:rgba(0,0,0,.85)}
 dialog img{max-height:84svh;width:auto;margin:0 auto}
 dialog button{margin:14px auto 0;display:flex}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-bottom:90px}.story{grid-template-columns:minmax(0,1fr)}.visit .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav a.hide-s{display:none}.walk{padding-top:56px}.reel{--fw:70vw;padding-bottom:96px}.capt{margin-top:-64px}.ctrl{display:none}.sizes{gap:6px}.pn{grid-template-columns:minmax(0,1fr)}.pn a:last-child{flex-direction:row;text-align:left}}
+@media(max-width:900px){.views a small{display:none}}
+@media(max-width:760px){.floor .ctrl{top:14px;bottom:auto}.card3{bottom:84px}.sin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;padding-top:52px;justify-items:center}.sin .frame{height:auto;width:min(66vw,46svh);grid-row:1}.sin .ph{width:100%;height:auto}.cap{grid-row:2;text-align:center;padding-bottom:84px;align-self:end}.cap .row{justify-content:center}.cap h2{font-size:clamp(30px,8vw,40px)}.cap p.m{margin:8px 0 16px;font-size:16px}.cap .n{display:none}.slide::before{background:linear-gradient(transparent 35%,rgba(8,8,9,.9) 75%)}.big .ctrl{left:50%;right:auto;transform:translateX(-50%);bottom:18px}}
+@media(max-width:600px){nav a.hide-s{display:none}.walk .reel{--fw:70vw;padding-bottom:96px}.capt{margin-top:-64px}.views span{display:none}.sizes{gap:6px}.pn{grid-template-columns:minmax(0,1fr)}.pn a:last-child{flex-direction:row;text-align:left}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -163,17 +215,17 @@ dialog button{margin:14px auto 0;display:flex}
 const NUM='263775846035';
 const wa=t=>`https://wa.me/${NUM}?text=${encodeURIComponent(t)}`;
 const P=[
- {id:'pink-tiered-dress',name:'Tiered Halter Dress',c:'Blush pink',hex:'#e48fbd',cat:'women',p:68,sz:['XS','S','M','L','XL'],photos:['photo-dress'],
+ {id:'pink-tiered-dress',name:'Tiered Halter Dress',c:'Blush pink',hex:'#e48fbd',cat:'women',p:68,cut:'blush',mode:'full',sz:['XS','S','M','L','XL'],photos:['photo-dress'],
   d:'A buttoned halter bodice over five cascading tiers that move with every step. Soft and feminine, made to go from a garden lunch to an evening out.',
   det:['Halter neck, fastens behind the neck','Five-button fitted bodice','Five-tier maxi skirt, ankle length'],fab:'Lightweight woven crepe. Cool hand wash, hang to dry, warm iron on the reverse.'},
- {id:'navy-studded-suit',name:'Studded Double-Breasted Suit',c:'Navy',hex:'#24346b',cat:'men',p:180,sz:['46','48','50','52','54'],photos:['photo-suit-1','photo-suit-2'],
+ {id:'navy-studded-suit',name:'Studded Double-Breasted Suit',c:'Navy',hex:'#24346b',cat:'men',p:180,cut:'suit',mode:'close',sz:['46','48','50','52','54'],photos:['photo-suit-1','photo-suit-2'],
   d:'Deep navy, double-breasted and edged in silver studs along the peak lapels and front. Wear it open-necked for the evening, or with a crisp shirt for the wedding.',
   det:['Double-breasted jacket with peak lapels','Silver stud trim on lapels and front edge','Contrast pocket square detail','Slim matching trousers'],fab:'Textured suiting with a soft sheen. Dry clean only; steam to refresh.'},
- {id:'red-collar-set',name:'Collar Waistcoat Set',c:'Red',hex:'#b3122e',cat:'women',p:95,sz:['XS','S','M','L','XL'],photos:['photo-red'],
+ {id:'red-collar-set',name:'Collar Waistcoat Set',c:'Red',hex:'#b3122e',cat:'women',p:95,cut:'red',mode:'close',sz:['XS','S','M','L','XL'],photos:['photo-red'],
   d:'A sleeveless red waistcoat with a wide white collar and a belted waist, worn with matching trousers. Sharp enough for the office, bold enough for the celebration.',
   det:['Sleeveless waistcoat with wide contrast collar','Self belt with gold buttons','Front flap pockets','Matching high-waist trousers'],fab:'Mid-weight suiting. Cool machine wash inside out, warm iron.'}
 ];
-/* the showroom walk: one lit frame per photo */
+/* the big-screen showroom: one slide per photo */
 const LOOKS=P.flatMap(p=>p.photos.map(f=>({p,f})));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const frame=(f,alt,eager)=>`<div class="frame"><div class="ph"><img src="img/${f}.jpg" alt="${esc(alt)}"${eager?'':' loading="lazy"'}></div></div>`;
@@ -182,32 +234,42 @@ document.getElementById('hwa').href=wa('Hi JanJam, I saw your showroom online an
 document.getElementById('fwa').href=wa('Hi JanJam, what are your opening hours today?');
 let timer=null,cleanup=null;const size={};
 
+const VIEWS=[['view-1','Big screen'],['view-2','Showroom walk'],['view-3','Shop floor']];
+let view='view-1';try{const v=localStorage.getItem('jj-view');if(VIEWS.some(x=>x[0]===v))view=v}catch(_){}
+const ctrl='<div class="ctrl"><button class="prev" aria-label="Previous look">←</button><button class="pp" aria-label="Pause">❚❚</button><button class="next" aria-label="Next look">→</button></div>';
+const prog=n=>`<div class="prog">${Array.from({length:n},()=>'<i><b></b></i>').join('')}</div>`;
+const orderBtn=(p,cls='wa')=>`<a class="${cls}" href="${wa(`Hi JanJam, I'd like to order the ${p.name} in ${p.c}.`)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Order on WhatsApp</a>`;
+function showBig(){return `<section class="show big" aria-label="Showroom">${prog(LOOKS.length)}<div class="reel" tabindex="0" aria-label="Looks, use arrow keys">${LOOKS.map((l,i)=>{const p=l.p;return `<div class="slide"><img class="amb" src="img/${l.f}.jpg" alt=""${i<2?'':' loading="lazy"'}>
+ <div class="sin"><div class="cap"><p class="n">Look ${i+1} of ${LOOKS.length} · ${p.cat==='men'?'Men':'Women'}</p><h2>${p.name}</h2><p class="m"><span class="sw" style="background:${p.hex}"></span>${p.c} · $${p.p}</p><div class="row">${orderBtn(p)}<a class="ghost" href="#${p.id}">View this piece</a></div></div>
+ <a href="#${p.id}" aria-label="${esc(p.name)}">${frame(l.f,p.name+' in '+p.c,i<2)}</a></div></div>`}).join('')}</div>${ctrl}</section>`}
+function showWalk(){return `<section class="show room walk" aria-label="Showroom">${prog(LOOKS.length)}<div class="reel" tabindex="0" aria-label="Looks, use arrow keys">${LOOKS.map((l,i)=>`<a class="item" href="#${l.p.id}">${frame(l.f,l.p.name+' in '+l.p.c,i<2)}</a>`).join('')}</div><div class="capt"></div>${ctrl}</section>`}
+function showFloor(){return `<section class="show floor" aria-label="Showroom">${prog(P.length)}<div class="reel" tabindex="0" aria-label="Pieces, use arrow keys">${P.map((p,i)=>`<div class="slide"><div class="st3"><div class="rm3"><img class="bg" src="img/shop.jpg" alt="">${p.mode==='full'?'<div class="glow"></div>':''}<img class="model ${p.mode}" src="img/${p.cut}.webp" alt="${esc(p.name+', '+p.c)}"${i<1?'':' loading="lazy"'}></div></div>
+ <div class="card3"><h2>${p.name}</h2><p>${p.c} · <span class="price" style="display:inline;font-size:inherit">$${p.p}</span></p><div class="row">${orderBtn(p)}<a class="ghost" href="#${p.id}">View</a></div></div></div>`).join('')}</div>${ctrl}</section>`}
 function home(){
- V.innerHTML=`<section class="room walk" aria-label="Showroom"><div class="prog">${LOOKS.map(()=>'<i><b></b></i>').join('')}</div>
-  <button class="pp" id="pp" aria-label="Pause">❚❚</button>
-  <div class="reel" id="reel" tabindex="0" aria-label="Looks, use arrow keys">${LOOKS.map((l,i)=>`<a class="item" href="#${l.p.id}" data-i="${i}">${frame(l.f,l.p.name+' in '+l.p.c,i<2)}</a>`).join('')}</div>
-  <div class="ctrl"><button id="prev" aria-label="Previous look">←</button><button id="next" aria-label="Next look">→</button></div>
-  <div class="capt" id="capt"></div></section>
- <div class="wrap story"><h1>Harare's fashion house for men and women</h1><div><p>JanJam dresses you for the moments that matter. Walk the showroom above, open any piece to see it up close, and order it on WhatsApp in one tap.</p><div class="occ"><span>Weddings</span><span>Black tie</span><span>Cocktail</span><span>Party</span><span>Everyday</span></div></div></div>
+ const show=view==='view-2'?showWalk():view==='view-3'?showFloor():showBig();
+ V.innerHTML=`<nav class="views" aria-label="Choose a design"><span>Design</span>${VIEWS.map(([id,t],k)=>`<a href="#${id}" aria-current="${id===view}">View ${k+1}<small>${t}</small></a>`).join('')}</nav>
+ ${show}
+ <div class="wrap story"><h1>Harare's fashion house for men and women</h1><div><p>JanJam dresses you for the moments that matter. Watch the showroom above, open any piece to see it up close, and order it on WhatsApp in one tap.</p><div class="occ"><span>Weddings</span><span>Black tie</span><span>Cocktail</span><span>Party</span><span>Everyday</span></div></div></div>
  ${['men','women'].map(c=>`<section class="col" id="${c}"><div class="wrap"><h2>${c==='men'?'Men':'Women'}</h2><p class="sub">${c==='men'?'Tailoring with a statement.':'Dresses and sets for every occasion.'}</p><div class="grid">${P.filter(p=>p.cat===c).map(p=>`<a class="card" href="#${p.id}">${frame(p.photos[0],p.name)}<b>${p.name}</b><span>${p.c} · $${p.p}</span></a>`).join('')}</div></div></section>`).join('')}`;
- const R=document.getElementById('reel'),items=[...R.children],bars=[...document.querySelectorAll('.prog i')],capt=document.getElementById('capt'),walk=R.parentElement,pp=document.getElementById('pp');
+ V.dataset.view=view;
+ const sec=V.querySelector('.show'),R=sec.querySelector('.reel'),sl=[...R.children],bars=[...sec.querySelectorAll('.prog i')],pp=sec.querySelector('.pp'),capt=sec.querySelector('.capt');
  let cur=-1,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,raf=0;
- const centre=i=>items[i].offsetLeft-(R.clientWidth-items[i].offsetWidth)/2;
- const go=i=>R.scrollTo({left:centre((i+items.length)%items.length),behavior:'smooth'});
- const setCap=i=>{const {p}=LOOKS[i];capt.innerHTML=`<div class="fade"><h2>${p.name}</h2><p><span class="sw" style="background:${p.hex}"></span>${p.c} · $${p.p}</p><div class="row"><a class="ghost" href="#${p.id}">View this piece</a><a class="wa" href="${wa(`Hi JanJam, I'd like to order the ${p.name} in ${p.c}.`)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Order on WhatsApp</a></div></div>`};
- const restart=()=>{clearTimeout(timer);bars.forEach((b,j)=>{b.className=j<cur?'done':''});const b=bars[cur];void b.offsetWidth;b.className='run';if(playing)timer=setTimeout(()=>go(cur+1),5000)};
- const measure=()=>{raf=0;const mid=R.scrollLeft+R.clientWidth/2;let best=0,bd=1e9;items.forEach((it,j)=>{const c=it.offsetLeft+it.offsetWidth/2,d=Math.min(Math.abs(c-mid)/it.offsetWidth,1.4);it.style.setProperty('--d',d.toFixed(3));if(d<bd){bd=d;best=j}});if(best!==cur){cur=best;items.forEach((it,j)=>it.classList.toggle('on',j===cur));setCap(cur);restart()}};
+ const centre=i=>sl[i].offsetLeft-(R.clientWidth-sl[i].offsetWidth)/2;
+ const go=i=>R.scrollTo({left:centre((i+sl.length)%sl.length),behavior:'smooth'});
+ const setCap=i=>{if(!capt)return;const {p}=LOOKS[i];capt.innerHTML=`<div class="fade"><h2>${p.name}</h2><p><span class="sw" style="background:${p.hex}"></span>${p.c} · $${p.p}</p><div class="row"><a class="ghost" href="#${p.id}">View this piece</a>${orderBtn(p)}</div></div>`};
+ const restart=()=>{clearTimeout(timer);bars.forEach((b,j)=>{b.className=j<cur?'done':''});const b=bars[cur];void b.offsetWidth;b.className='run';if(playing)timer=setTimeout(()=>go(cur+1),6000)};
+ const measure=()=>{raf=0;const mid=R.scrollLeft+R.clientWidth/2;let best=0,bd=1e9;sl.forEach((it,j)=>{const d=Math.min(Math.abs(it.offsetLeft+it.offsetWidth/2-mid)/it.offsetWidth,1.4);it.style.setProperty('--d',d.toFixed(3));if(d<bd){bd=d;best=j}});if(best!==cur){cur=best;sl.forEach((x,j)=>x.classList.toggle('on',j===cur));setCap(cur);restart()}};
  const onScroll=()=>{if(!raf)raf=requestAnimationFrame(measure)};
  R.addEventListener('scroll',onScroll,{passive:true});
- const ro=new ResizeObserver(onScroll);ro.observe(R);
- const setPlay=v=>{playing=v;walk.classList.toggle('paused',!v);pp.textContent=v?'❚❚':'▶';pp.setAttribute('aria-label',v?'Pause':'Play');restart()};
+ const ro=new ResizeObserver(()=>{if(cur>=0)R.scrollTo({left:centre(cur)});onScroll()});ro.observe(R);
+ const setPlay=v=>{playing=v;sec.classList.toggle('paused',!v);pp.textContent=v?'❚❚':'▶';pp.setAttribute('aria-label',v?'Pause':'Play');restart()};
  pp.onclick=()=>setPlay(!playing);
- document.getElementById('prev').onclick=()=>go(cur-1);
- document.getElementById('next').onclick=()=>go(cur+1);
+ sec.querySelector('.prev').onclick=()=>go(cur-1);
+ sec.querySelector('.next').onclick=()=>go(cur+1);
  R.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
- R.addEventListener('pointerdown',()=>{if(playing)setPlay(false)});
+ R.addEventListener('pointerdown',e=>{if(playing&&!e.target.closest('a'))setPlay(false)});
  measure();
- if(!playing){walk.classList.add('paused');pp.textContent='▶'}
+ if(!playing){sec.classList.add('paused');pp.textContent='▶'}
  cleanup=()=>{ro.disconnect();clearTimeout(timer)};
 }
 
@@ -241,10 +303,12 @@ LB.onclick=e=>{if(e.target===LB)LB.close()};
 
 function route(){
  const h=location.hash.slice(1),p=P.find(x=>x.id===h);
+ document.body.classList.toggle('piecepage',!!p);
  if(p){if(cleanup)cleanup();cleanup=null;piece(p);document.title=`${p.name} · JanJam`;scrollTo(0,0);return}
- if(!document.getElementById('reel')){if(cleanup)cleanup();home()}
+ if(VIEWS.some(x=>x[0]===h)&&h!==view){view=h;try{localStorage.setItem('jj-view',view)}catch(_){}}
+ if(!document.querySelector('.show')||V.dataset.view!==view){if(cleanup)cleanup();home()}
  document.title='JanJam Showroom';
- if(h)document.getElementById(h)?.scrollIntoView();else scrollTo(0,0);
+ if(h&&!h.startsWith('view-'))document.getElementById(h)?.scrollIntoView();else scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
 }
