@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JanJam Catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a boutique lookbook, elegant and airy, one piece at a time
+   IDEA the shop floor itself: every piece is shown on its own plinth inside the JanJam boutique
+   PICTURE an illustrated, softly focused shop interior (arches, rails, pendant lights) with the real photo of the piece standing in it
+   COLOUR white page, espresso ink, warm plaster shop; each piece lends its own colour as the accent
+   TYPE Cinzel for the brand mark, Cormorant Garamond for names, Jost for text
+   LAYOUT home: full-width moving lookbook, then the rail of pieces; piece page: shop stage left, details right; phone: stage, then details */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14100e);--ink:light-dark(#2a1d17,#f3ebe4);--soft:light-dark(#6d5d54,#b9aaa0);--line:light-dark(#e7ddd5,#3a2f29);--panel:light-dark(#faf6f2,#1d1713);--acc:#d777a6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 22px/1 Cinzel,serif;letter-spacing:.04em}
+.logo svg{width:30px;height:34px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+nav a.on{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.4vw,52px)}
+h2{font-size:clamp(28px,3vw,38px)}
+h3{font-size:24px}
+.stage{position:relative;overflow:hidden;background:#d9c4b0;isolation:isolate}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;filter:blur(2.2px) saturate(.95);transform:scale(1.03)}
+.stage .plinth{position:absolute;left:50%;bottom:5%;width:min(64%,400px);aspect-ratio:5/1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#fbf6f0,#e3d5c8 70%,#c9b6a5);box-shadow:0 14px 0 #bba591,0 26px 30px rgba(40,25,15,.35)}
+.stage .model{position:absolute;left:50%;bottom:9%;height:86%;transform:translateX(-50%);filter:drop-shadow(10px 6px 10px rgba(40,25,15,.35))}
+.stage .tag{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.92);color:#2a1d17;border-radius:12px;padding:10px 14px;max-width:calc(100% - 32px)}
+/* lookbook */
+.look{position:relative}
+.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.reel::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;height:min(78svh,760px);min-height:520px}
+.slide>.stage{height:100%}
+.slide .model{animation:none}
+.slide.in .model{animation:walk .9s ease-out both}
+@keyframes walk{from{transform:translateX(-30%);opacity:0}to{transform:translateX(-50%);opacity:1}}
+.cap{position:absolute;left:max(4vw,16px);bottom:max(5vw,24px);z-index:2;background:rgba(255,255,255,.94);color:#2a1d17;border-radius:16px;padding:18px 20px;width:min(340px,calc(100% - 32px))}
+.cap p{margin:4px 0 12px;color:#6d5d54}
+.price{font-weight:500;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;cursor:pointer}
+.cap .btn{background:#2a1d17;color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ctrl{position:absolute;right:max(4vw,16px);bottom:max(5vw,24px);z-index:2;display:flex;gap:8px;align-items:center}
+.ctrl button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#2a1d17;cursor:pointer;font-size:18px}
+.dots{position:absolute;top:18px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
+.dots i{width:26px;height:3px;border-radius:2px;background:rgba(255,255,255,.55)}
+.dots i.on{background:#fff}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end;padding-block:clamp(28px,4vw,56px)}
+.intro p{margin:0;color:var(--soft);font-size:17px;max-width:62ch}
+.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding-bottom:clamp(32px,5vw,72px)}
+.card{text-decoration:none;display:block}
+.card .stage{aspect-ratio:3/4;border-radius:14px}
+.card .stage .model{height:88%;bottom:6%}
+.card .stage .plinth{bottom:3%}
+.card b{display:block;margin-top:8px;font-weight:500}
+.card span{color:var(--soft);font-size:15px}
+.card:hover .model{transform:translateX(-50%) scale(1.03)}
+/* piece page */
+.piece{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:clamp(20px,3vw,40px)}
+.piece .main{border-radius:18px;height:min(82svh,820px);min-height:560px;position:sticky;top:84px}
+.crumb{font-size:15px;color:var(--soft);margin:0 0 10px}
+.crumb a{text-decoration:none}
+.info .price{font-size:22px;display:block;margin:10px 0 14px}
+.info p{margin:0 0 16px}
+.lbl{display:flex;justify-content:space-between;font-weight:500;margin:22px 0 10px}
+.lbl span{font-weight:400;color:var(--soft)}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw a{width:44px;height:44px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.sw a.on{box-shadow:0 0 0 2px var(--ink)}
+.sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sizes button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:22px}
+.close{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.close div{aspect-ratio:1;border-radius:12px;background-repeat:no-repeat;background-size:280%}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;min-height:28px}
+details p,details ul{margin:10px 0 0;color:var(--soft)}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding-block:28px 48px}
+.pn a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:10px;border-radius:14px;background:var(--panel)}
+.pn a:last-child{flex-direction:row-reverse;text-align:right}
+.pn .stage{width:70px;height:90px;border-radius:10px;flex:none}
+.pn small{display:block;color:var(--soft)}
+/* visit */
+.visit{background:#2a1d17;color:#f3ebe4}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:28px;padding-block:clamp(36px,5vw,64px)}
+.visit p{margin:8px 0 0;color:#cdbdb2}
+.note{font-size:14px;color:#a89a90;padding-block:0 28px}
+dialog{border:0;border-radius:18px;padding:24px;max-width:min(440px,calc(100% - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(20,12,8,.5)}
+dialog pre{white-space:pre-wrap;background:var(--panel);padding:14px;border-radius:10px;font:15px/1.5 Jost,sans-serif;margin:14px 0}
+.hide{display:none}
+@media(max-width:860px){.piece{grid-template-columns:minmax(0,1fr)}.piece .main{position:relative;top:0;height:72svh;min-height:480px}.intro{grid-template-columns:minmax(0,1fr)}.visit .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.slide{height:76svh;min-height:540px}.cap{bottom:84px}.ctrl{bottom:20px}.stage .tag{display:none}.acts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.slide.in .model{animation:none}.reel{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="shop" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice"></symbol><symbol id="anchor" viewBox="0 0 30 34"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="15" cy="5" r="3"/><path d="M15 8v23M8 13h14M3 21c1 6 6 10 12 10s11-4 12-10"/><path d="M3 21l-1 3 3-1M27 21l1 3-3-1"/></g></symbol></defs></svg>
+
+<header><div class="wrap bar">
+  <a class="logo" href="#"><svg><use href="#anchor"/></svg>JanJam</a>
+  <nav><a href="#" id="n-home">Lookbook</a><a href="#pieces" id="n-pieces">All pieces</a><a href="#visit-us">Visit the store</a></nav>
+</div></header>
+
+<main id="view"></main>
+
+<section class="visit" id="visit-us"><div class="wrap">
+  <div><h2>Come and try it on</h2><p>Every piece on these pages hangs in the store. Book a fitting and we will have your size ready.</p></div>
+  <div><h3>Store</h3><p>Shop 12, Riverside Arcade<br>Mon–Fri 9:00–18:00 · Sat 9:00–15:00</p></div>
+  <div><h3>Orders</h3><p>WhatsApp 555 0142<br>Delivery within the city in 1–2 days</p></div>
+</div>
+<div class="wrap note">Sample site for review. One supplied photo was cut out and recoloured to stand in for separate pieces; names, prices, address and number are placeholders.</div>
+</section>
+
+<dialog id="order"><h3 id="o-h">Order on WhatsApp</h3><pre id="o-msg"></pre><p style="margin:0 0 14px;color:var(--soft)">On the live site this button opens WhatsApp with the message ready to send.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="o-copy">Copy message</button><button class="btn ghost" id="o-close">Close</button></div></dialog>
+
+<script>
+{
+const P=[
+ {id:'blush',c:'Blush',hex:'#e48fbd',wall:'#e9d3c8',p:68,d:'Our signature in the soft pink that started it all. A buttoned halter bodice meets five cascading tiers that move with every step.'},
+ {id:'sage',c:'Sage',hex:'#8fb89a',wall:'#dcd8c6',p:68,d:'The same easy silhouette in a quiet garden green. Made for long lunches, garden weddings and Sunday afternoons.'},
+ {id:'lilac',c:'Lilac',hex:'#a996d8',wall:'#e2d6d8',p:68,d:'A cool lavender that glows in evening light. Pair it with silver jewellery and a strappy heel.'},
+ {id:'butter',c:'Butter',hex:'#ecd77a',wall:'#e8d9c2',p:68,d:'Sunshine yellow with a soft, buttery finish. The tiers catch the light so the dress looks different from every angle.'},
+ {id:'cobalt',c:'Cobalt',hex:'#2f55c4',wall:'#d9d2cb',p:72,d:'A bold, saturated blue for when you want to be seen first. Our most-asked-for colour for events.'},
+ {id:'noir',c:'Noir',hex:'#2a2a2e',wall:'#d8c9bb',p:72,d:'The little black dress, made long. Dress it up with gold or keep it simple with flats.'},
+ {id:'terracotta',c:'Terracotta',hex:'#c4673f',wall:'#ead2bf',p:72,d:'A warm, earthy rust that loves sunlight and bare shoulders. Limited run.'}
+];
+const NAME='Tiered Halter Dress',SZ=['XS','S','M','L','XL'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* illustrated boutique, built once */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const hang=(x0,x1,y)=>{let o=`<rect x="${x0-6}" y="${y-4}" width="${x1-x0+12}" height="6" rx="3" fill="#a88a5c"/>`;for(let x=x0+14;x<x1-10;x+=20+rnd()*10){const c=P[Math.floor(rnd()*P.length)].hex,l=150+rnd()*130,w=28+rnd()*16;o+=`<path d="M${x} ${y} l0 10" stroke="#7d6a55" stroke-width="2"/><path d="M${x-w/2} ${y+12} L${x+w/2} ${y+12} L${x+w/2+10} ${y+12+l} L${x-w/2-10} ${y+12+l}Z" fill="${c}" opacity=".9"/><path d="M${x+w/2} ${y+12} L${x+w/2+10} ${y+12+l} L${x+w/2+2} ${y+12+l}Z" fill="#000" opacity=".12"/>`}return o};
+const arch=(cx,w,inner)=>`<path d="M${cx-w/2} 590 V${260} A${w/2} ${w/2} 0 0 1 ${cx+w/2} 260 V590Z" fill="#fff" opacity=".28"/><path d="M${cx-w/2+14} 590 V${266} A${w/2-14} ${w/2-14} 0 0 1 ${cx+w/2-14} 266 V590Z" fill="#000" opacity=".05"/>${inner}`;
+let s=`<defs><linearGradient id="g-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".7" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="g-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c7150"/><stop offset="1" stop-color="#c79c76"/></linearGradient><radialGradient id="g-l"><stop offset="0" stop-color="#fff7e0"/><stop offset=".35" stop-color="#ffe3a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd38a" stop-opacity="0"/></radialGradient></defs>`;
+s+=`<rect width="1200" height="800" fill="var(--wall)"/><rect width="1200" height="600" fill="url(#g-w)"/>`;
+s+=arch(170,250,hang(70,270,330));s+=arch(1030,250,hang(930,1130,330));
+s+=arch(600,300,`<rect x="490" y="200" width="220" height="380" rx="110" fill="#fff" opacity=".22"/><text x="600" y="215" text-anchor="middle" font-family="Cinzel,serif" font-size="30" fill="#6b5040" opacity=".55">JANJAM</text>`);
+s+=`<rect y="586" width="1200" height="16" fill="#f4ece4"/><rect y="600" width="1200" height="200" fill="url(#g-f)"/>`;
+for(let i=-12;i<=12;i++)s+=`<path d="M${600+i*40} 600 L${600+i*140} 800" stroke="#7a573c" stroke-opacity=".25"/>`;
+[360,840].forEach(x=>{s+=`<path d="M${x} 0 V130" stroke="#3b2d24" stroke-width="2"/><circle cx="${x}" cy="160" r="110" fill="url(#g-l)"/><circle cx="${x}" cy="158" r="26" fill="#fff4d6"/>`});
+s+=`<path d="M20 600 h80 l-10 -70 h-60z" fill="#efe6dc"/><path d="M90 530 l-10 70 h20 z" fill="#000" opacity=".08"/>`;
+for(let i=0;i<9;i++){const a=-70+i*17;s+=`<ellipse cx="60" cy="440" rx="16" ry="95" fill="${i%2?'#4f7a4a':'#3f6a3d'}" transform="rotate(${a} 60 530)"/>`}
+s+=`<rect x="1120" y="250" width="70" height="340" rx="35" fill="#c7a46a"/><rect x="1128" y="258" width="54" height="324" rx="27" fill="#eef2f2" opacity=".8"/>`;
+document.getElementById('shop').innerHTML=s;
+
+const stage=(p,cls='',extra='')=>`<div class="stage ${cls}" style="--wall:${p.wall}"><svg preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#shop"/></svg><div class="plinth"></div><img class="model" src="img/${p.id}.webp" alt="${esc(NAME+' in '+p.c)}" loading="lazy">${extra}</div>`;
+const V=document.getElementById('view');
+let timer=null,size={};
+function home(){
+ V.innerHTML=`<section class="look" aria-label="Lookbook"><div class="dots">${P.map((p,i)=>`<i data-i="${i}"></i>`).join('')}</div>
+ <div class="reel" id="reel" tabindex="0">${P.map((p,i)=>`<div class="slide" data-i="${i}">${stage(p)}<div class="cap"><h2>${NAME}</h2><p>${p.c} · <span class="price">$${p.p}</span></p><a class="btn" href="#${p.id}">View this piece</a></div></div>`).join('')}</div>
+ <div class="ctrl"><button id="prev" aria-label="Previous piece">←</button><button id="play" aria-label="Pause">❚❚</button><button id="next" aria-label="Next piece">→</button></div></section>
+ <div class="wrap intro"><h1>The Tiered Halter collection, seven colours</h1><p>Each piece has its own page, photographed in the store so you see it the way you would on the shop floor. Tap any colour to see it up close, choose your size and order straight to WhatsApp.</p></div>
+ <div class="wrap rail" id="pieces">${P.map(p=>`<a class="card" href="#${p.id}">${stage(p)}<b>${p.c}</b><span>$${p.p}</span></a>`).join('')}</div>`;
+ const R=document.getElementById('reel'),sl=[...R.children],dots=[...document.querySelectorAll('.dots i')];
+ let cur=0,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const go=i=>{cur=(i+P.length)%P.length;R.scrollTo({left:cur*R.clientWidth})};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){cur=+e.target.dataset.i;sl.forEach(x=>x.classList.toggle('in',x===e.target));dots.forEach((d,j)=>d.classList.toggle('on',j===cur))}}),{root:R,threshold:[.6]});
+ sl.forEach(x=>io.observe(x));
+ const tick=()=>{clearInterval(timer);if(playing)timer=setInterval(()=>go(cur+1),4500)};
+ const pb=document.getElementById('play');
+ const setPlay=v=>{playing=v;pb.textContent=v?'❚❚':'▶';pb.setAttribute('aria-label',v?'Pause':'Play');tick()};
+ pb.onclick=()=>setPlay(!playing);
+ document.getElementById('prev').onclick=()=>{go(cur-1);tick()};
+ document.getElementById('next').onclick=()=>{go(cur+1);tick()};
+ R.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);tick()}if(e.key==='ArrowLeft'){go(cur-1);tick()}});
+ R.addEventListener('pointerdown',()=>setPlay(false));
+ setPlay(playing);
+}
+function piece(p){
+ const i=P.indexOf(p),pr=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length],sz=size[p.id]||'';
+ const shot=(pos,lbl)=>`<div role="img" aria-label="${lbl}" style="background-color:${p.wall};background-image:url(img/${p.id}.webp);background-position:${pos}"></div>`;
+ V.innerHTML=`<div class="wrap piece" style="--acc:${p.hex}">
+  ${stage(p,'main',`<div class="tag">Piece ${i+1} of ${P.length} · on the floor at the Riverside store</div>`)}
+  <div class="info">
+   <p class="crumb"><a href="#">Lookbook</a> / <a href="#pieces">Dresses</a> / ${p.c}</p>
+   <h1>${NAME} in ${p.c}</h1>
+   <span class="price">$${p.p}</span>
+   <p>${p.d}</p>
+   <div class="lbl">Colour <span>${p.c}</span></div>
+   <div class="sw">${P.map(q=>`<a href="#${q.id}" class="${q===p?'on':''}" style="background:${q.hex}" aria-label="${q.c}" title="${q.c}"></a>`).join('')}</div>
+   <div class="lbl">Size <span id="szl">${sz||'Choose a size'}</span></div>
+   <div class="sizes">${SZ.map(z=>`<button data-z="${z}" aria-pressed="${z===sz}">${z}</button>`).join('')}</div>
+   <div class="acts"><button class="btn" id="buy">Order on WhatsApp</button><button class="btn ghost" id="fit">Book a fitting</button></div>
+   <div class="close">${shot('50% 18%','Bodice and buttons')}${shot('50% 62%','The tiers')}${shot('50% 100%','Hem and length')}</div>
+   <details open><summary>Details</summary><ul><li>Halter neck, fastens behind the neck</li><li>Five-button fitted bodice</li><li>Five-tier maxi skirt, ankle length</li></ul></details>
+   <details><summary>Fabric and care</summary><p>Lightweight woven crepe. Cool hand wash, hang to dry, warm iron on the reverse.</p></details>
+   <details><summary>Delivery and exchanges</summary><p>City delivery in 1–2 days. Exchange any unworn piece within 7 days in store.</p></details>
+  </div></div>
+  <div class="wrap pn"><a href="#${pr.id}">${stage(pr)}<span><small>Previous</small>${pr.c}</span></a><a href="#${nx.id}">${stage(nx)}<span><small>Next</small>${nx.c}</span></a></div>`;
+ V.querySelectorAll('.sizes button').forEach(b=>b.onclick=()=>{size[p.id]=b.dataset.z;V.querySelectorAll('.sizes button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('szl').textContent=b.dataset.z});
+ const open=(h,m)=>{document.getElementById('o-h').textContent=h;document.getElementById('o-msg').textContent=m;D.showModal()};
+ document.getElementById('buy').onclick=()=>open('Order on WhatsApp',`Hi JanJam, I'd like to order the ${NAME} in ${p.c}, size ${size[p.id]||'(to confirm)'}. Price $${p.p}.`);
+ document.getElementById('fit').onclick=()=>open('Book a fitting',`Hi JanJam, I'd like to try on the ${NAME} in ${p.c}${size[p.id]?', size '+size[p.id]:''} at the store. When can I come in?`);
+}
+const D=document.getElementById('order');
+document.getElementById('o-close').onclick=()=>D.close();
+document.getElementById('o-copy').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('o-msg').textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Select the text to copy'}setTimeout(()=>e.target.textContent='Copy message',1800)};
+function route(){
+ clearInterval(timer);
+ const h=location.hash.slice(1),p=P.find(x=>x.id===h);
+ document.getElementById('n-home').classList.toggle('on',!p&&h!=='pieces'&&h!=='visit-us');
+ if(p){piece(p);document.title=`${p.c} Halter Dress · JanJam`;scrollTo(0,0)}
+ else{if(!document.getElementById('reel'))home();document.title='JanJam Catalogue';if(h)document.getElementById(h)?.scrollIntoView();else scrollTo(0,0)}
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
