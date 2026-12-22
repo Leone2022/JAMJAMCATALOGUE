@@ -187,6 +187,10 @@ const NUM='263775846035';
 const wa=t=>`https://wa.me/${NUM}?text=${encodeURIComponent(t)}`;
 const W=['XS','S','M','L','XL'],M=['46','48','50','52','54','56'];
 const P=[
+ {id:'print-maxi-dress',name:'High-Neck Print Maxi Dress',c:'Tropical floral',hex:'linear-gradient(135deg,#e8318a,#2aa6c8 50%,#f2c230)',cat:'women',tag:'New In',img:'print-maxi-floral',sz:W,photos:['photo-print-maxi-floral'],
+  d:'A riot of pink, turquoise, violet and gold blooms on a fine pleated white ground. High funnel neck, long fitted sleeves and a skirt that flares gently to the floor.',det:['High funnel neck','Long fitted sleeves','Fine pleated print, floor-length A-line skirt']},
+ {id:'three-piece-suit',name:'Three-Piece Suit',c:'Tan',hex:'#a8733f',cat:'men',tag:'3-Piece',img:'three-piece-tan',sz:M,photos:['photo-three-piece-tan'],
+  d:'Warm tan tailoring in three pieces: a single-button peak-lapel jacket, a six-button double-breasted waistcoat and slim trousers. Add a pale blue shirt and brown monk straps and you are set.',det:['Single-button jacket with peak lapels','Double-breasted six-button waistcoat','Slim straight trousers']},
  {id:'striped-shirt-skirt-set',name:'Striped Shirt & Maxi Skirt Set',c:'Candy pink stripe',hex:'#f39ac6',cat:'women',tag:'Just In',img:'striped-set-pink',sz:W,photos:['photo-striped-1','photo-striped-2'],
   d:'Crisp candy-pink pinstripe in two easy pieces: a cropped short-sleeve shirt with turn-up cuffs, and a full maxi skirt with an elasticated drawstring waist and deep side pockets. Wear it together, or split it up.',det:['Cropped button-front shirt with collar','Turn-up half sleeves','Drawstring maxi skirt with side pockets']},
  {id:'satin-wrap-dress',name:'Satin Wrap Dress',c:'Black',hex:'#111',cat:'women',tag:'New In',img:'satin-wrap-black',sz:W,
@@ -214,6 +218,7 @@ const SLIDES=[
  {h:'JUST IN',s:'Chitungwiza, Thursday to Sunday',b:['Just In','Sets'],p:['striped-shirt-skirt-set','collar-waistcoat-set']},
  {h:'SUITS',s:'Authentic style for real men',b:['Black','Camel'],p:['double-breasted-suit-black','double-breasted-suit-camel']},
  {h:'NEW SEASON',s:'The Grange, open every day',b:['Sets','Maxi'],p:['tailored-trouser-set','floral-wrap-maxi']},
+ {h:'COLOUR & CUT',s:'Authentic style for real men',b:['Print','3-Piece'],p:['print-maxi-dress','three-piece-suit']},
  {h:'THE EDIT',s:'Made to be noticed',b:['Dresses','Men'],p:['tiered-halter-dress','studded-suit']}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
