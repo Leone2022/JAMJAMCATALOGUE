@@ -3,265 +3,247 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JanJam Showroom</title>
-<meta name="description" content="JanJam, Harare fashion house for men and women. Walk the showroom and order on WhatsApp.">
+<title>JanJam Catalogue</title>
+<meta name="description" content="JanJam, authentic style for real men. Online and physical stores in Chitungwiza and The Grange. Order on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Mr+Dafoe&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a Harare fashion house at night, hushed and luxurious
-   IDEA the showroom floor: every look is a real photo mounted in a glowing white light frame, like the reference display
-   PICTURE three switchable showrooms: big screen (blurred scene, framed photo, big title), showroom walk (row of lit frames), shop floor (cut-outs standing in a rendered lit frame)
-   COLOUR near-black room, warm white light, ivory frames; each piece lends one small swatch of its own colour
-   TYPE Cinzel (the logo's lettering) for names, Jost light for text
-   LAYOUT home: the showroom walk fills the first screen, caption under the lit frame; piece page: frame left, details right; phone: frame, then details */
-:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f4f1ec;--soft:#a9a49c;--line:#2a2927;--panel:#151516;--light:#fff6e6}
+/* VOICE the client's own "Now Open" posters: clean, airy, confident retail
+   IDEA every screen is a JanJam poster: two-tone off-white split, garments standing on the seam, black round badges, black footer
+   PICTURE a full-width big-screen slideshow of poster pairs; each piece then gets its own split-screen page
+   COLOUR off-white #ecebe8 / #f8f8f7 split, product ground #f2f1ef, ink #111, navy logo, black bands
+   TYPE Outfit thin for the big words, Outfit 600 for badges, Mr Dafoe script for the accent line
+   LAYOUT slideshow first; then stores, womenswear, menswear; phone stacks every split top to bottom */
+:root{color-scheme:light;--l:#ecebe8;--r:#f8f8f7;--pg:#f2f1ef;--ink:#111;--soft:#5f5b55;--line:#dedbd6;--navy:#1b2548}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px;background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:300 16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 img{max-width:100%;display:block}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:.01em;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,4.2vw,54px)}
-h2{font-size:clamp(26px,3vw,38px)}
-h3{font-size:20px}
-header{position:sticky;top:0;z-index:30;background:rgba(11,11,12,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 23px/1 Cinzel,serif;letter-spacing:.06em}
-.logo svg{width:28px;height:32px}
-nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
-nav a{text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px}
-nav a:hover{background:var(--panel)}
-.wa{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--light);color:#141210;text-decoration:none;font-weight:500;border:0;cursor:pointer;white-space:nowrap}
-nav a.wa{padding:0 16px;margin-left:6px}
-nav a.wa:hover{background:#fff}
-.wa svg{width:18px;height:18px}
-.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #57534d;background:transparent;text-decoration:none;white-space:nowrap;cursor:pointer}
-.ghost:hover{border-color:var(--ink)}
-/* the room */
-.room{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 40% at 50% 74%,rgba(255,240,215,.10),transparent 70%),linear-gradient(#111113 0,#0c0c0d 66%,#1b1a19 66.2%,#0d0d0d 100%)}
-.room::before{content:"";position:absolute;left:8%;right:8%;top:22px;height:3px;border-radius:3px;background:var(--light);box-shadow:0 0 18px 3px rgba(255,240,210,.45),0 0 60px 10px rgba(255,240,210,.12);opacity:.85}
-.room::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(16.66% - 1px),rgba(255,255,255,.035) calc(16.66% - 1px) 16.66%);-webkit-mask:linear-gradient(transparent 6%,#000 20%,#000 64%,transparent 66%);mask:linear-gradient(transparent 6%,#000 20%,#000 64%,transparent 66%)}
-/* light frame */
-.frame{position:relative;padding:clamp(9px,1.2vw,15px);background:linear-gradient(#fbf9f5,#ece7df);box-shadow:0 34px 60px rgba(0,0,0,.65);-webkit-box-reflect:below 18px linear-gradient(transparent 72%,rgba(255,255,255,.16))}
-.frame::after{content:"";position:absolute;inset:-1px;pointer-events:none;box-shadow:0 0 28px 3px rgba(255,246,226,.6),0 0 120px 26px rgba(255,238,210,.2);opacity:var(--g,1);animation:on 1.6s ease-out both}
-.ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
-.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 26px 4px rgba(255,248,232,.5),inset 0 22px 30px -10px rgba(255,250,240,.35);pointer-events:none}
-@keyframes on{0%{opacity:0}12%{opacity:.9}18%{opacity:.15}30%{opacity:1}100%{opacity:var(--g,1)}}
-@keyframes kb{from{transform:scale(1.14) translateY(2%)}to{transform:scale(1) translateY(0)}}
-/* shared slideshow parts */
+h1,h2,h3{font-weight:300;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.script{font:400 clamp(30px,3.6vw,52px)/1.1 "Mr Dafoe",cursive;letter-spacing:0;margin:0}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;flex-wrap:wrap}
+.logo img{height:46px;width:auto}
+nav{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px;font-weight:400}
+nav a:hover{background:var(--pg)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;border:0;cursor:pointer;white-space:nowrap}
+nav a.pill{margin-left:6px;padding:0 18px}
+nav a.pill:hover,.pill:hover{background:#333}
+.pill svg{width:18px;height:18px}
+.line{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;text-decoration:none;font-weight:500;white-space:nowrap;cursor:pointer}
+.line:hover{background:var(--ink);color:#fff}
+.badge{display:grid;place-items:center;width:clamp(76px,9vw,128px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:#fff;font:600 clamp(15px,1.6vw,24px)/1.1 Outfit,sans-serif;text-align:center;padding:8px}
+.tag{display:inline-block;background:#e9e2d8;border:1px solid #d6cdbf;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:400}
+.split{background:linear-gradient(90deg,var(--l) 0 50%,var(--r) 50% 100%)}
+/* big-screen slideshow */
 .show{position:relative}
-.reel{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
-.prog{position:absolute;top:22px;left:max(4vw,16px);display:flex;gap:6px;width:min(360px,60vw);z-index:5}
-.prog i{flex:1;height:2px;background:rgba(255,255,255,.22);overflow:hidden;border-radius:2px}
-.prog i b{display:block;height:100%;width:0;background:var(--light)}
+.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;height:min(calc(100svh - 72px),900px);min-height:600px;display:grid;grid-template-rows:auto auto minmax(0,1fr);justify-items:center;padding:clamp(34px,5vh,56px) 16px 28px;overflow:hidden}
+.slide h2{font-size:clamp(48px,8vw,112px);font-weight:300;letter-spacing:-.02em;text-align:center}
+.slide .script{margin-top:2px;text-align:center}
+.pair{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,3vw,40px);height:100%;padding-top:clamp(12px,2vh,26px);min-height:0}
+.prod{display:flex;flex-direction:column;align-items:center;height:100%;text-decoration:none;min-height:0}
+.prod img{height:calc(100% - 46px);width:auto;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.06))}
+.prod span{margin-top:10px;font-size:15px;font-weight:400;white-space:nowrap}
+.prod span b{font-weight:500}
+.prod:hover span{text-decoration:underline}
+.slide .badge{position:absolute;top:46%}
+.slide .bl{left:max(4vw,16px)}
+.slide .br{right:max(4vw,16px)}
+.slide.on h2,.slide.on .script{animation:up .9s ease both}
+.slide.on .script{animation-delay:.12s}
+.slide.on .prod img{animation:rise 1s ease both}
+.slide.on .prod+.prod img{animation-delay:.1s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.prog{position:absolute;top:16px;left:max(4vw,16px);display:flex;gap:6px;width:min(320px,50vw);z-index:5}
+.prog i{flex:1;height:3px;background:rgba(0,0,0,.12);overflow:hidden;border-radius:3px}
+.prog i b{display:block;height:100%;width:0;background:var(--ink)}
 .prog i.done b{width:100%}
 .prog i.run b{animation:fill 6s linear forwards}
 .paused .prog i.run b{animation-play-state:paused}
 @keyframes fill{to{width:100%}}
-.ctrl{position:absolute;left:max(4vw,16px);bottom:28px;display:flex;gap:8px;z-index:5}
-.ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid #5a5650;background:rgba(11,11,12,.6);cursor:pointer;font-size:17px}
-.ctrl button:hover{border-color:var(--ink)}
-@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;height:min(calc(100svh - 120px),860px);min-height:560px;overflow:hidden;isolation:isolate}
-/* view 1: big screen */
-.big{background:#000}
-.amb{position:absolute;inset:-6%;width:112%;height:112%;max-width:none;object-fit:cover;filter:blur(26px) brightness(.42) saturate(1.15);z-index:-2}
-.big .slide::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,9,.88) 0,rgba(8,8,9,.55) 42%,rgba(8,8,9,.1) 70%),linear-gradient(transparent 70%,rgba(8,8,9,.85))}
-.big .slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;z-index:-1;background:linear-gradient(rgba(255,255,255,.05),transparent 40%);border-top:1px solid rgba(255,255,255,.07)}
-.sin{height:100%;max-width:1240px;margin:0 auto;padding:clamp(56px,7vh,84px) max(4vw,16px) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:center}
-.sin .frame{height:calc(min(calc(100svh - 120px),860px) - clamp(140px,20vh,190px))}
-.sin .ph{height:100%;width:auto;aspect-ratio:4/5}
-.big .slide.on .ph img{animation:kb 9s ease-out both}
-.big .slide .frame::after{animation:none;opacity:0}
-.big .slide.on .frame::after{animation:on 1.6s ease-out both}
-.cap{padding-bottom:40px}
-.cap .n{color:var(--soft);font-size:15px;margin:0 0 14px}
-.cap h2{font-size:clamp(38px,5.6vw,76px);line-height:1.02}
-.cap p.m{margin:16px 0 26px;color:#d9d4cc;font-size:18px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.slide.on .cap>*{animation:fade .8s ease both}
-.slide.on .cap>*:nth-child(2){animation-delay:.1s}
-.slide.on .cap>*:nth-child(3){animation-delay:.2s}
-.slide.on .cap>*:nth-child(4){animation-delay:.3s}
-/* view 2: showroom walk */
-.walk{padding:64px 0 90px}
-.walk .prog{top:44px;left:50%;transform:translateX(-50%);width:min(320px,60vw)}
-.walk .reel{gap:clamp(18px,4vw,64px);padding:10px calc(50% - var(--fw)/2) 120px;--fw:min(calc(48svh*.8),74vw,420px)}
-.item{position:relative;flex:0 0 var(--fw);scroll-snap-align:center;text-decoration:none;--d:1}
-.item .frame{transform:scale(calc(1 - var(--d)*.2));opacity:calc(1 - var(--d)*.5);--g:calc(1 - var(--d)*.85)}
-.item.on .ph img{animation:kb 9s ease-out both}
-.capt{position:relative;margin-top:-34px;text-align:center;padding:0 16px 10px;min-height:150px}
-.capt h2{font-size:clamp(24px,3vw,36px)}
-.capt p{margin:6px 0 16px;color:var(--soft)}
-.capt .row{justify-content:center}
-.fade{animation:fade .6s ease both}
-.walk .ctrl{left:50%;transform:translateX(-50%);bottom:24px}
-/* view 3: shop floor */
-.floor{background:#26272b}
-.st3{position:absolute;inset:0;overflow:hidden;container-type:size}
-.rm3{position:absolute;left:50%;top:50%;width:max(100cqw,160cqh);height:max(100cqh,62.5cqw);transform:translate(-50%,-50%)}
-.rm3 .bg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
-.rm3 .glow{position:absolute;left:50%;bottom:14.6%;width:24%;height:3.2%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent)}
-.rm3 .model{position:absolute;left:50%;bottom:15.4%;height:64.5%;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 0 18px rgba(255,250,235,.35))}
-.rm3 .model.close{bottom:0;height:80%}
-.floor .slide.on .model{animation:walkin .9s ease-out both}
-@keyframes walkin{from{transform:translateX(-30%);opacity:0}to{transform:translateX(-50%);opacity:1}}
-.card3{position:absolute;left:max(4vw,16px);bottom:max(5vw,28px);z-index:2;background:rgba(255,255,255,.95);color:#141414;border-radius:16px;padding:20px 22px;width:min(360px,calc(100% - 32px))}
-.card3 h2{font-size:clamp(24px,2.6vw,32px)}
-.card3 p{margin:6px 0 14px;color:#5b5750}
-.card3 .ghost{border-color:#c9c4bc;color:#141414}
-.card3 .wa{background:#141414;color:#fff}
-.floor .ctrl{left:auto;right:max(4vw,16px)}
-.floor .prog i{background:rgba(255,255,255,.4)}
-/* design switcher */
-.views{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;padding:6px 12px;background:#0b0b0c;border-bottom:1px solid var(--line);white-space:nowrap}
-.views span{font-size:13px;color:var(--soft);padding:0 8px 0 10px}
-.views a{text-decoration:none;font-size:14px;padding:9px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
-.views a[aria-current=true]{background:var(--light);color:#141210;font-weight:500}
-.views a:hover:not([aria-current=true]){background:#2a2927}
-.views a small{font-size:14px;margin-left:6px}
-body.piecepage .views{display:none}
-/* story band */
-.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);padding-block:clamp(48px,7vw,100px);align-items:end}
-.story p{margin:0;color:var(--soft);font-size:17px;max-width:60ch}
-.occ{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.occ span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink)}
-/* collection */
-.col{padding-bottom:clamp(40px,6vw,90px)}
-.col h2{margin-bottom:6px}
-.col p.sub{margin:0 0 26px;color:var(--soft)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(22px,3vw,40px)}
+.ctrl{position:absolute;right:max(4vw,16px);bottom:22px;display:flex;gap:8px;z-index:5}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:rgba(255,255,255,.7);cursor:pointer;font-size:17px}
+.ctrl button:hover{background:var(--ink);color:#fff}
+/* stores */
+.stores{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.store{padding:clamp(36px,5vw,72px) max(4vw,16px);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.store:first-child{background:var(--l)}
+.store:last-child{background:var(--r);border-left:1px solid var(--line)}
+.store h2{font-size:clamp(34px,4vw,56px);letter-spacing:.01em}
+.store .script{font-size:clamp(26px,2.6vw,38px)}
+.store p{margin:0 0 8px;font-size:18px;font-weight:400}
+/* departments */
+.dept{padding-block:clamp(44px,6vw,90px)}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,60px);align-items:center;margin-bottom:clamp(28px,4vw,48px)}
+.dhead img{width:100%;aspect-ratio:1414/1070;object-fit:cover;border-radius:4px}
+.dhead h2{font-size:clamp(44px,6vw,84px);font-weight:600;letter-spacing:-.03em;margin:12px 0 4px}
+.dhead p{margin:10px 0 0;color:var(--soft);font-size:17px;max-width:46ch}
+.dhead p.script{color:var(--ink);font-size:clamp(26px,2.6vw,38px);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:clamp(14px,2vw,26px)}
 .card{text-decoration:none;display:block}
-.card .frame{-webkit-box-reflect:unset;--g:.55;transition:transform .3s}
-.card:hover .frame{transform:translateY(-4px);--g:1}
-.card b{display:block;margin-top:16px;font:500 19px/1.2 Cinzel,serif}
-.card span{display:block;margin-top:4px;color:var(--soft);font-size:15px}
+.card .im{position:relative;aspect-ratio:3/4;background:var(--pg);display:grid;place-items:center;padding:18px 10px 10px;overflow:hidden}
+.card .im img{max-height:100%;width:auto;object-fit:contain;transition:transform .4s}
+.card:hover .im img{transform:translateY(-6px)}
+.card .t{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;border-radius:999px;font-size:12px;font-weight:500;padding:4px 11px}
+.card b{display:block;margin-top:12px;font-weight:500;font-size:17px;line-height:1.3}
+.card span{display:block;color:var(--soft);font-size:15px}
 /* piece page */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);padding:clamp(56px,6vw,84px) max(4vw,16px) 130px;max-width:1240px;margin:0 auto;align-items:start}
-.hero>.frame{max-width:500px;margin:0 auto;width:100%}
-.hero .ph img{animation:kb 10s ease-out both}
-.crumb{font-size:14px;color:var(--soft);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100svh - 72px)}
+.hero .pic{background:var(--pg);display:grid;place-items:center;padding:clamp(24px,4vw,56px);position:sticky;top:72px;height:calc(100svh - 72px);min-height:560px}
+.hero .pic img{max-height:100%;width:auto;object-fit:contain;animation:rise .9s ease both}
+.hero .pic .badge{position:absolute;left:max(3vw,16px);top:40%}
+.info{background:var(--r);padding:clamp(32px,5vw,72px) max(4vw,16px) 60px}
+.crumb{font-size:14px;color:var(--soft);margin:0 0 18px}
 .crumb a{text-decoration:none}
-.price{display:block;font-size:22px;margin:12px 0 16px;white-space:nowrap}
-.info>p{margin:0 0 18px;color:#d6d1c9}
-.lbl{display:flex;justify-content:space-between;align-items:center;margin:24px 0 10px}
-.lbl span{color:var(--soft)}
-.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px;box-shadow:0 0 0 1px #6a655e}
-.sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.sizes button{min-height:48px;border-radius:10px;border:1px solid #3b3936;background:transparent;cursor:pointer}
-.sizes button:hover{border-color:#77726a}
-.sizes button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
-.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.info h1{font-size:clamp(36px,4.4vw,60px);margin-top:14px}
+.info .script{display:block;margin:6px 0 18px}
+.info>p{margin:0 0 14px;font-size:17px;max-width:56ch}
+.info>p.ask{color:var(--soft);font-size:15px}
+.lbl{display:flex;justify-content:space-between;align-items:center;margin:24px 0 10px;font-weight:500}
+.lbl span{font-weight:300;color:var(--soft)}
+.sws{display:flex;gap:10px;flex-wrap:wrap}
+.sws a{display:flex;align-items:center;gap:8px;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;min-height:44px;font-size:15px;font-weight:400}
+.sws a i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.sws a.on{border-color:var(--ink)}
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:8px}
+.sizes button{min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:400}
+.sizes button:hover{border-color:#999}
+.sizes button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.avail{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.avail div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.avail b{display:block;font-weight:500;letter-spacing:.04em}
 details{border-top:1px solid var(--line);padding:14px 0}
 details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;min-height:28px}
+summary{cursor:pointer;font-weight:500;min-height:28px}
 details ul,details p{margin:10px 0 0;color:var(--soft)}
-.shoot{padding-bottom:clamp(40px,6vw,90px)}
-.shoot h2{margin-bottom:28px}
-.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding-bottom:56px}
-.pn a{display:flex;align-items:center;gap:16px;text-decoration:none;padding:12px;border:1px solid var(--line);border-radius:14px}
-.pn a:hover{border-color:#57534d}
-.pn a:last-child{flex-direction:row-reverse;text-align:right}
-.pn img{width:64px;height:80px;object-fit:cover;object-position:50% 20%;flex:none}
-.pn small{display:block;color:var(--soft)}
-/* visit */
-.visit{border-top:1px solid var(--line);background:linear-gradient(#0b0b0c,#141312)}
-.visit .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px;padding-block:clamp(44px,6vw,80px)}
-.visit p{margin:10px 0 0;color:var(--soft)}
-.visit .big{font:500 clamp(20px,2.2vw,26px)/1.3 Cinzel,serif;color:var(--ink);white-space:nowrap}
-.note{font-size:13px;color:#7d7871;padding-block:0 30px}
+.shoot,.more{padding-block:clamp(40px,6vw,80px)}
+.shoot h2,.more h2{font-size:clamp(30px,3.4vw,44px);margin-bottom:24px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.photos button{padding:0;border:0;background:none;cursor:zoom-in;display:block}
+.photos img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+/* footer like the posters */
+footer{background:#0d0d0d;color:#fff}
+.callbar{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;padding:44px 16px 10px}
+.cb{display:inline-flex;align-items:center;gap:16px;background:#fff;color:#111;border-radius:999px;padding:8px 26px 8px 8px;text-decoration:none;font:600 clamp(22px,2.6vw,32px)/1 Outfit,sans-serif;white-space:nowrap}
+.cb i{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--navy);color:#fff}
+.cb i svg{width:24px;height:24px}
+.ob{display:inline-flex;align-items:center;border:2px solid #fff;border-radius:999px;padding:0 26px;min-height:66px;font:600 clamp(20px,2.2vw,28px)/1 Outfit,sans-serif;text-decoration:none;white-space:nowrap}
+.ob:hover{background:#fff;color:#111}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-block:44px 30px}
+.cols h3{font:600 14px/1.2 Outfit,sans-serif;letter-spacing:.16em;margin-bottom:14px}
+.cols a,.cols p{display:block;margin:0 0 6px;color:#d9d6d1;text-decoration:none;font-size:16px}
+.cols a:hover{color:#fff;text-decoration:underline}
+.cols .big{font:600 22px/1.3 Outfit,sans-serif;color:#fff}
+.fine{border-top:1px solid #2a2a2a;padding-block:18px 26px;font-size:13px;color:#8d8a85}
 dialog{border:0;padding:0;background:transparent;max-width:min(760px,calc(100% - 24px))}
 dialog::backdrop{background:rgba(0,0,0,.85)}
 dialog img{max-height:84svh;width:auto;margin:0 auto}
-dialog button{margin:14px auto 0;display:flex}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-bottom:90px}.story{grid-template-columns:minmax(0,1fr)}.visit .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.views a small{display:none}}
-@media(max-width:760px){.floor .ctrl{top:14px;bottom:auto}.card3{bottom:84px}.sin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;padding-top:52px;justify-items:center}.sin .frame{height:auto;width:min(66vw,46svh);grid-row:1}.sin .ph{width:100%;height:auto}.cap{grid-row:2;text-align:center;padding-bottom:84px;align-self:end}.cap .row{justify-content:center}.cap h2{font-size:clamp(30px,8vw,40px)}.cap p.m{margin:8px 0 16px;font-size:16px}.cap .n{display:none}.slide::before{background:linear-gradient(transparent 35%,rgba(8,8,9,.9) 75%)}.big .ctrl{left:50%;right:auto;transform:translateX(-50%);bottom:18px}}
-@media(max-width:600px){nav a.hide-s{display:none}.walk .reel{--fw:70vw;padding-bottom:96px}.capt{margin-top:-64px}.views span{display:none}.sizes{gap:6px}.pn{grid-template-columns:minmax(0,1fr)}.pn a:last-child{flex-direction:row;text-align:left}}
+dialog .line{margin:14px auto 0;display:flex;background:#fff}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.dhead{grid-template-columns:minmax(0,1fr)}.dhead img{order:-1}}
+@media(max-width:760px){.slide{min-height:620px;height:calc(100svh - 120px)}.slide .badge{display:none}.slide{padding-bottom:84px}.prod img{height:calc(100% - 64px)}.prod span{white-space:normal;text-align:center;font-size:14px;max-width:44vw}.ctrl{right:50%;transform:translateX(50%);bottom:18px}.prog{width:60vw}.hero{grid-template-columns:minmax(0,1fr)}.hero .pic{position:relative;top:0;height:64svh;min-height:420px}.stores{grid-template-columns:minmax(0,1fr)}.store:last-child{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){nav a.hs{display:none}.logo img{height:38px}.avail{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="anchor" viewBox="0 0 30 34"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="15" cy="5" r="3"/><path d="M15 8v23M8 13h14M3 21c1 6 6 10 12 10s11-4 12-10"/><path d="M3 21l-1 3 3-1M27 21l1 3-3-1"/></g></symbol>
 <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></symbol>
+<symbol id="ph" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></symbol>
 </defs></svg>
 
 <header><div class="wrap bar">
-  <a class="logo" href="#"><svg aria-hidden="true"><use href="#anchor"/></svg>JanJam</a>
-  <nav aria-label="Main"><a href="#" class="hide-s">Showroom</a><a href="#men">Men</a><a href="#women">Women</a><a href="#visit" class="hide-s">Visit</a><a class="wa" id="hwa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a></nav>
+  <a class="logo" href="#"><img src="img/logo.png" alt="JanJam, authentic style for real men" width="323" height="107"></a>
+  <nav aria-label="Main"><a href="#" class="hs">New in</a><a href="#women">Women</a><a href="#men">Men</a><a href="#stores" class="hs">Stores</a><a class="pill" id="hwa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a></nav>
 </div></header>
 
 <main id="view"></main>
 
-<section class="visit" id="visit"><div class="wrap">
-  <div><h2>Visit JanJam in Harare</h2><p>Come and see every piece in person. Message us first and we will have your size waiting in the fitting room.</p></div>
-  <div><h3>Store</h3><p>Silundika House<br>22 George Silundika Road<br>corner First Street, Harare</p></div>
-  <div><h3>WhatsApp</h3><p><a class="big" id="fwa" href="#" target="_blank" rel="noopener">+263 77 584 6035</a></p><p>Orders, fittings and opening hours</p></div>
-</div>
-<div class="wrap note">Preview for review. Photos are JanJam's own; prices and sizes are placeholders until confirmed.</div>
-</section>
+<footer>
+  <div class="callbar"><a class="cb" href="tel:+263773263480"><i><svg aria-hidden="true"><use href="#ph"/></svg></i>0773 263 480</a><a class="ob" id="shop" href="#" target="_blank" rel="noopener">Shop online</a></div>
+  <div class="wrap cols">
+    <div><h3>CALL / WHATSAPP</h3><a class="big" href="tel:+263773263480">0773 263 480</a><a class="big" href="tel:+263779264279">0779 264 279</a><p style="margin-top:12px">Online orders on WhatsApp</p><a id="fwa" href="#" target="_blank" rel="noopener">+263 77 584 6035</a></div>
+    <div><h3>FACEBOOK</h3><a href="https://www.facebook.com/janjam/" target="_blank" rel="noopener">JanJam Menswear</a><p>Cynthia Bizure Sithole</p><p>JanJam</p><p>JanJamstudios</p></div>
+    <div><h3>INSTAGRAM</h3><a href="https://www.instagram.com/janjam_zw/" target="_blank" rel="noopener">@janjam_zw</a><a href="https://www.instagram.com/janjamstudios/" target="_blank" rel="noopener">@janjamstudios</a><a href="https://www.instagram.com/cynthiabizure/" target="_blank" rel="noopener">@cynthiabizure</a></div>
+    <div><h3>TIKTOK</h3><a href="https://www.tiktok.com/@janjam_zw" target="_blank" rel="noopener">@JanJam_zw</a><a href="https://www.tiktok.com/@cynthiabizure" target="_blank" rel="noopener">@Cynthiabizure</a><a href="https://www.tiktok.com/@janjamstudios" target="_blank" rel="noopener">@Janjamstudios</a></div>
+  </div>
+  <div class="wrap fine">JanJam · Chitungwiza store open Thursday to Sunday · The Grange store open every day. Preview catalogue: sizes shown are a guide, ask on WhatsApp for prices and availability.</div>
+</footer>
 
-<dialog id="lb"><img id="lb-img" alt=""><button class="ghost" id="lb-x">Close</button></dialog>
+<dialog id="lb"><img id="lb-img" alt=""><button class="line" id="lb-x">Close</button></dialog>
 
 <script>
 {
 const NUM='263775846035';
 const wa=t=>`https://wa.me/${NUM}?text=${encodeURIComponent(t)}`;
+const W=['XS','S','M','L','XL'],M=['46','48','50','52','54','56'];
 const P=[
- {id:'pink-tiered-dress',name:'Tiered Halter Dress',c:'Blush pink',hex:'#e48fbd',cat:'women',p:68,cut:'blush',mode:'full',sz:['XS','S','M','L','XL'],photos:['photo-dress'],
-  d:'A buttoned halter bodice over five cascading tiers that move with every step. Soft and feminine, made to go from a garden lunch to an evening out.',
-  det:['Halter neck, fastens behind the neck','Five-button fitted bodice','Five-tier maxi skirt, ankle length'],fab:'Lightweight woven crepe. Cool hand wash, hang to dry, warm iron on the reverse.'},
- {id:'navy-studded-suit',name:'Studded Double-Breasted Suit',c:'Navy',hex:'#24346b',cat:'men',p:180,cut:'suit',mode:'close',sz:['46','48','50','52','54'],photos:['photo-suit-1','photo-suit-2'],
-  d:'Deep navy, double-breasted and edged in silver studs along the peak lapels and front. Wear it open-necked for the evening, or with a crisp shirt for the wedding.',
-  det:['Double-breasted jacket with peak lapels','Silver stud trim on lapels and front edge','Contrast pocket square detail','Slim matching trousers'],fab:'Textured suiting with a soft sheen. Dry clean only; steam to refresh.'},
- {id:'red-collar-set',name:'Collar Waistcoat Set',c:'Red',hex:'#b3122e',cat:'women',p:95,cut:'red',mode:'close',sz:['XS','S','M','L','XL'],photos:['photo-red'],
-  d:'A sleeveless red waistcoat with a wide white collar and a belted waist, worn with matching trousers. Sharp enough for the office, bold enough for the celebration.',
-  det:['Sleeveless waistcoat with wide contrast collar','Self belt with gold buttons','Front flap pockets','Matching high-waist trousers'],fab:'Mid-weight suiting. Cool machine wash inside out, warm iron.'}
+ {id:'satin-wrap-dress',name:'Satin Wrap Dress',c:'Black',hex:'#111',cat:'women',tag:'New In',img:'satin-wrap-black',sz:W,
+  d:'Liquid black satin with flutter sleeves, a crossover wrap front and a tie that knots at the waist. Falls to a soft midi hem that moves as you walk.',det:['Flutter sleeves','Wrap front with self-tie waist','Midi length, fluid satin']},
+ {id:'pleated-halter-maxi',name:'Pleated Halter Maxi Dress',c:'Blush pink',hex:'#eab0b6',cat:'women',tag:'Dresses',img:'pleated-maxi-pink',sz:W,
+  d:'A high halter neckline gathered into fine pleats, a smooth sash at the waist and a floaty chiffon skirt that sweeps to the ankle.',det:['High halter neck','Pleated bodice and skirt','Sash waist, sheer chiffon overlay']},
+ {id:'double-breasted-suit-black',name:'Double-Breasted Suit',c:'Black',hex:'#2a2a2c',cat:'men',tag:'Suits',img:'db-suit-black',sz:M,group:'dbs',
+  d:'Sharp peak lapels, a six-button double-breasted jacket and straight-cut trousers. The suit for the wedding, the boardroom and everything in between.',det:['Peak lapels','Six-button double-breasted front','Flap pockets, straight trousers']},
+ {id:'double-breasted-suit-camel',name:'Double-Breasted Suit',c:'Camel',hex:'#c9a77a',cat:'men',tag:'Suits',img:'db-suit-camel',sz:M,group:'dbs',
+  d:'The same sharp double-breasted cut in warm camel. Wear it with a white shirt and navy tie, or open-necked for the weekend.',det:['Peak lapels','Six-button double-breasted front','Flap pockets, straight trousers']},
+ {id:'tailored-trouser-set',name:'Tailored Blazer & Trouser Set',c:'Ivory',hex:'#efe8da',cat:'women',tag:'Sets',img:'ivory-set',sz:W,
+  d:'A single-button ivory blazer with wide-leg pleated trousers, styled over a satin camisole. Polished from the office to the evening.',det:['Single-button blazer with flap pockets','High-waist wide-leg trousers','Styled with satin cami']},
+ {id:'floral-wrap-maxi',name:'Floral Wrap Maxi Dress',c:'Navy floral',hex:'#22305a',cat:'women',tag:'Maxi',img:'floral-maxi-navy',sz:W,
+  d:'Bold ivory blooms on deep navy. A deep V wrap bodice, a fitted waist and a full skirt that falls to the floor.',det:['V-neck wrap bodice','Sleeveless','Floor-length full skirt']},
+ {id:'tiered-halter-dress',name:'Tiered Halter Dress',c:'Blush pink',hex:'#e48fbd',cat:'women',tag:'Dresses',img:'tiered-halter-blush',sz:W,photos:['photo-dress'],
+  d:'A buttoned halter bodice over five cascading tiers that move with every step. Soft and feminine, from garden lunch to evening out.',det:['Halter neck','Five-button fitted bodice','Five-tier maxi skirt']},
+ {id:'collar-waistcoat-set',name:'Collar Waistcoat Set',c:'Red',hex:'#b3122e',cat:'women',tag:'Sets',img:'collar-set-red',sz:W,photos:['photo-red'],
+  d:'A sleeveless red waistcoat with a wide white collar and a belted waist, worn with matching trousers. Sharp for the office, bold for the celebration.',det:['Wide contrast collar','Belted waist with gold buttons','Matching high-waist trousers']},
+ {id:'studded-suit',name:'Studded Double-Breasted Suit',c:'Navy',hex:'#24346b',cat:'men',tag:'Statement',img:'studded-suit-navy',sz:M,photos:['photo-suit-1','photo-suit-2'],
+  d:'Deep navy, double-breasted and edged in silver studs along the peak lapels and front. Wear it open-necked for the evening, or with a crisp shirt for the wedding.',det:['Peak lapels with silver stud trim','Contrast pocket square detail','Slim matching trousers']}
 ];
-/* the big-screen showroom: one slide per photo */
-const LOOKS=P.flatMap(p=>p.photos.map(f=>({p,f})));
+const by=id=>P.find(p=>p.id===id);
+const SLIDES=[
+ {h:'NOW OPEN',s:'JanJam Online & Physical Stores',b:['New In','Dresses'],p:['satin-wrap-dress','pleated-halter-maxi']},
+ {h:'SUITS',s:'Authentic style for real men',b:['Black','Camel'],p:['double-breasted-suit-black','double-breasted-suit-camel']},
+ {h:'NEW SEASON',s:'The Grange, open every day',b:['Sets','Maxi'],p:['tailored-trouser-set','floral-wrap-maxi']},
+ {h:'THE EDIT',s:'Chitungwiza, Thursday to Sunday',b:['Dresses','Sets'],p:['tiered-halter-dress','collar-waistcoat-set']},
+ {h:'STATEMENT',s:'Made to be noticed',b:['Men',''],p:['studded-suit']}
+];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const frame=(f,alt,eager)=>`<div class="frame"><div class="ph"><img src="img/${f}.jpg" alt="${esc(alt)}"${eager?'':' loading="lazy"'}></div></div>`;
 const V=document.getElementById('view');
-document.getElementById('hwa').href=wa('Hi JanJam, I saw your showroom online and would like to ask about a piece.');
-document.getElementById('fwa').href=wa('Hi JanJam, what are your opening hours today?');
+document.getElementById('hwa').href=wa('Hi JanJam, I saw your catalogue online and would like to ask about a piece.');
+document.getElementById('fwa').href=wa('Hi JanJam, I would like to order from your online catalogue.');
+document.getElementById('shop').href=wa('Hi JanJam, I would like to shop online. What is available in my size?');
 let timer=null,cleanup=null;const size={};
+const card=p=>`<a class="card" href="#${p.id}"><div class="im"><span class="t">${p.tag}</span><img src="img/${p.img}.webp" alt="${esc(p.name+', '+p.c)}" loading="lazy"></div><b>${p.name}</b><span>${p.c}</span></a>`;
 
-const VIEWS=[['view-1','Big screen'],['view-2','Showroom walk'],['view-3','Shop floor']];
-let view='view-1';try{const v=localStorage.getItem('jj-view');if(VIEWS.some(x=>x[0]===v))view=v}catch(_){}
-const ctrl='<div class="ctrl"><button class="prev" aria-label="Previous look">←</button><button class="pp" aria-label="Pause">❚❚</button><button class="next" aria-label="Next look">→</button></div>';
-const prog=n=>`<div class="prog">${Array.from({length:n},()=>'<i><b></b></i>').join('')}</div>`;
-const orderBtn=(p,cls='wa')=>`<a class="${cls}" href="${wa(`Hi JanJam, I'd like to order the ${p.name} in ${p.c}.`)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Order on WhatsApp</a>`;
-function showBig(){return `<section class="show big" aria-label="Showroom">${prog(LOOKS.length)}<div class="reel" tabindex="0" aria-label="Looks, use arrow keys">${LOOKS.map((l,i)=>{const p=l.p;return `<div class="slide"><img class="amb" src="img/${l.f}.jpg" alt=""${i<2?'':' loading="lazy"'}>
- <div class="sin"><div class="cap"><p class="n">Look ${i+1} of ${LOOKS.length} · ${p.cat==='men'?'Men':'Women'}</p><h2>${p.name}</h2><p class="m"><span class="sw" style="background:${p.hex}"></span>${p.c} · $${p.p}</p><div class="row">${orderBtn(p)}<a class="ghost" href="#${p.id}">View this piece</a></div></div>
- <a href="#${p.id}" aria-label="${esc(p.name)}">${frame(l.f,p.name+' in '+p.c,i<2)}</a></div></div>`}).join('')}</div>${ctrl}</section>`}
-function showWalk(){return `<section class="show room walk" aria-label="Showroom">${prog(LOOKS.length)}<div class="reel" tabindex="0" aria-label="Looks, use arrow keys">${LOOKS.map((l,i)=>`<a class="item" href="#${l.p.id}">${frame(l.f,l.p.name+' in '+l.p.c,i<2)}</a>`).join('')}</div><div class="capt"></div>${ctrl}</section>`}
-function showFloor(){return `<section class="show floor" aria-label="Showroom">${prog(P.length)}<div class="reel" tabindex="0" aria-label="Pieces, use arrow keys">${P.map((p,i)=>`<div class="slide"><div class="st3"><div class="rm3"><img class="bg" src="img/shop.jpg" alt="">${p.mode==='full'?'<div class="glow"></div>':''}<img class="model ${p.mode}" src="img/${p.cut}.webp" alt="${esc(p.name+', '+p.c)}"${i<1?'':' loading="lazy"'}></div></div>
- <div class="card3"><h2>${p.name}</h2><p>${p.c} · <span class="price" style="display:inline;font-size:inherit">$${p.p}</span></p><div class="row">${orderBtn(p)}<a class="ghost" href="#${p.id}">View</a></div></div></div>`).join('')}</div>${ctrl}</section>`}
 function home(){
- const show=view==='view-2'?showWalk():view==='view-3'?showFloor():showBig();
- V.innerHTML=`<nav class="views" aria-label="Choose a design"><span>Design</span>${VIEWS.map(([id,t],k)=>`<a href="#${id}" aria-current="${id===view}">View ${k+1}<small>${t}</small></a>`).join('')}</nav>
- ${show}
- <div class="wrap story"><h1>Harare's fashion house for men and women</h1><div><p>JanJam dresses you for the moments that matter. Watch the showroom above, open any piece to see it up close, and order it on WhatsApp in one tap.</p><div class="occ"><span>Weddings</span><span>Black tie</span><span>Cocktail</span><span>Party</span><span>Everyday</span></div></div></div>
- ${['men','women'].map(c=>`<section class="col" id="${c}"><div class="wrap"><h2>${c==='men'?'Men':'Women'}</h2><p class="sub">${c==='men'?'Tailoring with a statement.':'Dresses and sets for every occasion.'}</p><div class="grid">${P.filter(p=>p.cat===c).map(p=>`<a class="card" href="#${p.id}">${frame(p.photos[0],p.name)}<b>${p.name}</b><span>${p.c} · $${p.p}</span></a>`).join('')}</div></div></section>`).join('')}`;
- V.dataset.view=view;
- const sec=V.querySelector('.show'),R=sec.querySelector('.reel'),sl=[...R.children],bars=[...sec.querySelectorAll('.prog i')],pp=sec.querySelector('.pp'),capt=sec.querySelector('.capt');
+ V.innerHTML=`<section class="show" aria-label="New in">
+  <div class="prog">${SLIDES.map(()=>'<i><b></b></i>').join('')}</div>
+  <div class="reel" tabindex="0" aria-label="Collection slideshow, use arrow keys">${SLIDES.map((s,i)=>`<div class="slide split">
+   <h2>${s.h}</h2><p class="script">${s.s}</p>
+   <div class="pair">${s.p.map(id=>{const p=by(id);return `<a class="prod" href="#${p.id}"><img src="img/${p.img}.webp" alt="${esc(p.name+', '+p.c)}"${i<1?'':' loading="lazy"'}><span><b>${p.name}</b> · ${p.c}</span></a>`}).join('')}</div>
+   ${s.b[0]?`<div class="badge bl">${s.b[0]}</div>`:''}${s.b[1]?`<div class="badge br">${s.b[1]}</div>`:''}</div>`).join('')}</div>
+  <div class="ctrl"><button class="prev" aria-label="Previous">←</button><button class="pp" aria-label="Pause">❚❚</button><button class="next" aria-label="Next">→</button></div></section>
+ <section class="stores" id="stores">
+  <div class="store"><span class="tag">CHITUNGWIZA</span><h2>Now open</h2><span class="script">Online & Physical Store</span><p>Physical store open Thursday to Sunday</p><a class="pill" href="${wa('Hi JanJam, how do I find the Chitungwiza store?')}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Ask for directions</a></div>
+  <div class="store"><span class="tag">THE GRANGE</span><h2>Now open</h2><span class="script">Online & Physical Store</span><p>Physical store open every day</p><a class="pill" href="${wa('Hi JanJam, how do I find The Grange store?')}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Ask for directions</a></div>
+ </section>
+ ${[['women','Womenswear','banner-women','Dresses, sets and maxis for every occasion, from Sunday lunch to black tie.'],['men','Menswear','banner-men','Tailoring with presence: double-breasted suits, statement pieces and shirts to match.']].map(([c,t,b,d])=>`<section class="dept" id="${c}"><div class="wrap">
+  <div class="dhead"><div><span class="tag">${t}</span><h2>Now Open!</h2><p class="script">JanJam Online & Physical Stores</p><p>${d}</p></div><img src="img/${b}.jpg" alt="" loading="lazy"></div>
+  <div class="grid">${P.filter(p=>p.cat===c).map(card).join('')}</div></div></section>`).join('')}`;
+ const sec=V.querySelector('.show'),R=sec.querySelector('.reel'),sl=[...R.children],bars=[...sec.querySelectorAll('.prog i')],pp=sec.querySelector('.pp');
  let cur=-1,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,raf=0;
- const centre=i=>sl[i].offsetLeft-(R.clientWidth-sl[i].offsetWidth)/2;
- const go=i=>R.scrollTo({left:centre((i+sl.length)%sl.length),behavior:'smooth'});
- const setCap=i=>{if(!capt)return;const {p}=LOOKS[i];capt.innerHTML=`<div class="fade"><h2>${p.name}</h2><p><span class="sw" style="background:${p.hex}"></span>${p.c} · $${p.p}</p><div class="row"><a class="ghost" href="#${p.id}">View this piece</a>${orderBtn(p)}</div></div>`};
+ const go=i=>R.scrollTo({left:((i+sl.length)%sl.length)*R.clientWidth,behavior:'smooth'});
  const restart=()=>{clearTimeout(timer);bars.forEach((b,j)=>{b.className=j<cur?'done':''});const b=bars[cur];void b.offsetWidth;b.className='run';if(playing)timer=setTimeout(()=>go(cur+1),6000)};
- const measure=()=>{raf=0;const mid=R.scrollLeft+R.clientWidth/2;let best=0,bd=1e9;sl.forEach((it,j)=>{const d=Math.min(Math.abs(it.offsetLeft+it.offsetWidth/2-mid)/it.offsetWidth,1.4);it.style.setProperty('--d',d.toFixed(3));if(d<bd){bd=d;best=j}});if(best!==cur){cur=best;sl.forEach((x,j)=>x.classList.toggle('on',j===cur));setCap(cur);restart()}};
- const onScroll=()=>{if(!raf)raf=requestAnimationFrame(measure)};
- R.addEventListener('scroll',onScroll,{passive:true});
- const ro=new ResizeObserver(()=>{if(cur>=0)R.scrollTo({left:centre(cur)});onScroll()});ro.observe(R);
+ const measure=()=>{raf=0;const i=Math.round(R.scrollLeft/R.clientWidth);if(i!==cur&&sl[i]){cur=i;sl.forEach((x,j)=>x.classList.toggle('on',j===cur));restart()}};
+ R.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(measure)},{passive:true});
+ const ro=new ResizeObserver(()=>{if(cur>=0)R.scrollTo({left:cur*R.clientWidth})});ro.observe(R);
  const setPlay=v=>{playing=v;sec.classList.toggle('paused',!v);pp.textContent=v?'❚❚':'▶';pp.setAttribute('aria-label',v?'Pause':'Play');restart()};
  pp.onclick=()=>setPlay(!playing);
  sec.querySelector('.prev').onclick=()=>go(cur-1);
@@ -274,41 +256,42 @@ function home(){
 }
 
 function piece(p){
- const i=P.indexOf(p),pr=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];
- const msg=()=>`Hi JanJam, I'd like to order the ${p.name} in ${p.c}, size ${size[p.id]||'(please advise)'}. Price $${p.p}.`;
- const fit=()=>`Hi JanJam, I'd like to try on the ${p.name} in ${p.c}${size[p.id]?', size '+size[p.id]:''} at the store. When can I come in?`;
- V.innerHTML=`<section class="room"><div class="hero">
-  ${frame(p.photos[0],p.name+' in '+p.c,true)}
+ const sib=p.group?P.filter(q=>q.group===p.group):[p];
+ const more=[...P.filter(q=>q.cat===p.cat&&q!==p),...P.filter(q=>q.cat!==p.cat)].slice(0,4);
+ const msg=()=>`Hi JanJam, I'd like to order the ${p.name} in ${p.c}, size ${size[p.id]||'(please advise)'}. What is the price?`;
+ const fit=()=>`Hi JanJam, I'd like to try on the ${p.name} in ${p.c}${size[p.id]?', size '+size[p.id]:''}. Which store has it, Chitungwiza or The Grange?`;
+ V.innerHTML=`<section class="hero">
+  <div class="pic"><img src="img/${p.img}.webp" alt="${esc(p.name+', '+p.c)}"><div class="badge">${p.tag}</div></div>
   <div class="info">
-   <p class="crumb"><a href="#">Showroom</a> / <a href="#${p.cat}">${p.cat==='men'?'Men':'Women'}</a> / ${p.name}</p>
-   <h1>${p.name}</h1>
-   <span class="price">$${p.p}</span>
+   <p class="crumb"><a href="#">Home</a> / <a href="#${p.cat}">${p.cat==='men'?'Menswear':'Womenswear'}</a> / ${p.name}</p>
+   <span class="tag">${p.cat==='men'?'Menswear':'Womenswear'}</span>
+   <h1>${p.name}</h1><span class="script">${p.c}</span>
    <p>${p.d}</p>
-   <div class="lbl">Colour <span><span class="sw" style="background:${p.hex}"></span>${p.c}</span></div>
+   <p class="ask">Price on request: ask on WhatsApp and we will reply with the price and stock.</p>
+   <div class="lbl">Colour <span>${p.c}</span></div>
+   <div class="sws">${sib.map(q=>`<a href="#${q.id}" class="${q===p?'on':''}"><i style="background:${q.hex}"></i>${q.c}</a>`).join('')}</div>
    <div class="lbl">Size <span id="szl">${size[p.id]||'Choose a size'}</span></div>
    <div class="sizes">${p.sz.map(z=>`<button data-z="${z}" aria-pressed="${z===size[p.id]}">${z}</button>`).join('')}</div>
-   <div class="acts"><a class="wa" id="buy" target="_blank" rel="noopener" href="${wa(msg())}"><svg aria-hidden="true"><use href="#wa"/></svg>Order on WhatsApp</a><a class="ghost" id="fit" target="_blank" rel="noopener" href="${wa(fit())}">Book a fitting</a></div>
-   <details open style="margin-top:28px"><summary>Details</summary><ul>${p.det.map(x=>`<li>${x}</li>`).join('')}</ul></details>
-   <details><summary>Fabric and care</summary><p>${p.fab}</p></details>
-   <details><summary>Delivery and exchanges</summary><p>Delivery across Harare, or collect from the store. Ask on WhatsApp about exchanges.</p></details>
-  </div></div></section>
-  <section class="shoot"><div class="wrap"><h2>From the shoot</h2><div class="grid">${p.photos.map((f,k)=>`<a class="card zoom" href="#${p.id}" data-f="${f}">${frame(f,p.name+', photo '+(k+1))}<span>Photo ${k+1} · tap to enlarge</span></a>`).join('')}</div></div></section>
-  <div class="wrap pn"><a href="#${pr.id}"><img src="img/${pr.photos[0]}.jpg" alt=""><span><small>Previous</small>${pr.name}</span></a><a href="#${nx.id}"><img src="img/${nx.photos[0]}.jpg" alt=""><span><small>Next</small>${nx.name}</span></a></div>`;
+   <div class="acts"><a class="pill" id="buy" target="_blank" rel="noopener" href="${wa(msg())}"><svg aria-hidden="true"><use href="#wa"/></svg>Order on WhatsApp</a><a class="line" id="fit" target="_blank" rel="noopener" href="${wa(fit())}">Try it on in store</a></div>
+   <div class="avail"><div><b>CHITUNGWIZA</b>Open Thursday to Sunday</div><div><b>THE GRANGE</b>Open every day</div></div>
+   <details open style="margin-top:26px"><summary>Details</summary><ul>${p.det.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+   <details><summary>Delivery and collection</summary><p>Order on WhatsApp for delivery, or collect from Chitungwiza or The Grange.</p></details>
+  </div></section>
+  ${p.photos?`<section class="shoot"><div class="wrap"><h2>From the shoot</h2><div class="photos">${p.photos.map((f,k)=>`<button data-f="${f}" aria-label="Open photo ${k+1}"><img src="img/${f}.jpg" alt="${esc(p.name)}, photo ${k+1}" loading="lazy"></button>`).join('')}</div></div></section>`:''}
+  <section class="more"><div class="wrap"><h2>You may also like</h2><div class="grid">${more.map(card).join('')}</div></div></section>`;
  V.querySelectorAll('.sizes button').forEach(b=>b.onclick=()=>{size[p.id]=b.dataset.z;V.querySelectorAll('.sizes button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('szl').textContent=b.dataset.z;document.getElementById('buy').href=wa(msg());document.getElementById('fit').href=wa(fit())});
- V.querySelectorAll('.zoom').forEach(a=>a.onclick=e=>{e.preventDefault();const im=document.getElementById('lb-img');im.src=`img/${a.dataset.f}.jpg`;im.alt=p.name;LB.showModal()});
+ V.querySelectorAll('.photos button').forEach(b=>b.onclick=()=>{const im=document.getElementById('lb-img');im.src=`img/${b.dataset.f}.jpg`;im.alt=p.name;LB.showModal()});
 }
 const LB=document.getElementById('lb');
 document.getElementById('lb-x').onclick=()=>LB.close();
 LB.onclick=e=>{if(e.target===LB)LB.close()};
 
 function route(){
- const h=location.hash.slice(1),p=P.find(x=>x.id===h);
- document.body.classList.toggle('piecepage',!!p);
- if(p){if(cleanup)cleanup();cleanup=null;piece(p);document.title=`${p.name} · JanJam`;scrollTo(0,0);return}
- if(VIEWS.some(x=>x[0]===h)&&h!==view){view=h;try{localStorage.setItem('jj-view',view)}catch(_){}}
- if(!document.querySelector('.show')||V.dataset.view!==view){if(cleanup)cleanup();home()}
- document.title='JanJam Showroom';
- if(h&&!h.startsWith('view-'))document.getElementById(h)?.scrollIntoView();else scrollTo(0,0);
+ const h=location.hash.slice(1),p=by(h);
+ if(p){if(cleanup)cleanup();cleanup=null;piece(p);document.title=`${p.name}, ${p.c} · JanJam`;scrollTo(0,0);return}
+ if(!V.querySelector('.show')){if(cleanup)cleanup();home()}
+ document.title='JanJam Catalogue';
+ const t=h&&document.getElementById(h);if(t)t.scrollIntoView();else scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
 }
