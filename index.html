@@ -187,6 +187,24 @@ const NUM='263775846035';
 const wa=t=>`https://wa.me/${NUM}?text=${encodeURIComponent(t)}`;
 const W=['XS','S','M','L','XL'],M=['46','48','50','52','54','56'];
 const P=[
+ {id:'tuxedo',name:'Three-Piece Tuxedo',c:'Black',hex:'#111',cat:'men',tag:'Black Tie',img:'tuxedo-black',sz:M,photos:['shoot-30','shoot-33','shoot-34','shoot-31'],
+  d:'Evening dressing at its sharpest: a peak-lapel jacket faced in satin, a matching satin-lapel waistcoat and straight trousers. Finish with a white shirt and velvet bow tie.',det:['Satin-faced peak lapels','Satin-lapel waistcoat','Jetted pockets, straight trousers']},
+ {id:'satin-shirt-trouser-set',name:'Satin Shirt & Wide-Leg Trouser Set',c:'Black',hex:'#151515',cat:'women',tag:'Sets',img:'satin-set-black',sz:W,photos:['shoot-34','shoot-31'],
+  d:'Liquid black satin in two easy pieces: a boxy short-sleeve button shirt and high-waisted, pleated wide-leg trousers that pool softly over the shoe.',det:['Boxy short-sleeve shirt','Pleated high-waist trousers','Wide leg, fluid satin']},
+ {id:'linen-three-piece',name:'Linen Double-Breasted Three-Piece',c:'Stone',hex:'#ddd6c8',cat:'men',tag:'Linen',img:'linen-suit-stone',sz:M,photos:['shoot-27','shoot-37','shoot-39','shoot-38'],
+  d:'Breathable stone linen for warm-weather occasions: a double-breasted peak-lapel jacket with patch pockets, a double-breasted waistcoat and straight trousers.',det:['Double-breasted, peak lapels','Patch pockets','Double-breasted waistcoat, straight trousers']},
+ {id:'leopard-midi-dress',name:'Leopard Flock Midi Dress',c:'Leopard',hex:'radial-gradient(circle at 30% 30%,#1a120c 18%,#9b6a45 20% 40%,#1a120c 42% 55%,#b47c52 57%)',cat:'women',tag:'New In',img:'leopard-midi',sz:W,photos:['shoot-28','shoot-38','shoot-39'],
+  d:'Velvet-flocked leopard on a sheer nude base, cut close to the body from a scoop neck and cap sleeves down to a sleek midi hem.',det:['Scoop neck, cap sleeves','Velvet flock leopard print','Fitted midi length']},
+ {id:'stripe-shirt-shorts-set',name:'Embellished Stripe Shirt & Shorts Set',c:'Cobalt stripe',hex:'#1f6fd6',cat:'women',tag:'Sets',img:'stripe-shorts-set-blue',sz:W,photos:['shoot-29'],
+  d:'Cobalt and white pinstripe scattered with little jewelled embellishments: a relaxed short-sleeve shirt and easy pull-on shorts. Weekend, sorted.',det:['Relaxed short-sleeve shirt','Jewelled embellishments','Elasticated pull-on shorts']},
+ {id:'pinstripe-suit',name:'Pinstripe Suit',c:'Navy',hex:'#1f2f6e',cat:'men',tag:'Pinstripe',img:'pinstripe-suit-navy',sz:M,photos:['shoot-40','shoot-41'],
+  d:'Classic navy with a bold chalk pinstripe, cut slim: a single-button peak-lapel jacket and tapered trousers. Wear it with a sky-blue shirt, as here.',det:['Single-button jacket, peak lapels','Flap pockets','Slim tapered trousers']},
+ {id:'chenille-three-piece',name:'Chenille Three-Piece Suit',c:'Black',hex:'#1b1b1b',cat:'men',tag:'3-Piece',img:'chenille-suit-black',sz:M,photos:['shoot-25','shoot-22'],
+  d:'Deep black chenille with a rich, touchable texture: a peak-lapel jacket, a double-breasted waistcoat and matching trousers. Styled with a red striped tie and pocket square.',det:['Textured chenille','Double-breasted six-button waistcoat','Peak-lapel jacket, matching trousers']},
+ {id:'gold-button-waistcoat-set',name:'Statement Button Waistcoat Set',c:'Red',hex:'#e3191f',cat:'women',tag:'Sets',img:'gold-button-set-red',sz:W,photos:['shoot-24','shoot-23','shoot-26'],
+  d:'A sleek sleeveless waistcoat in pillar-box red, fastened with four sculpted gold and silver buttons, over matching wide-leg trousers.',det:['Round neck, sleeveless','Four sculpted statement buttons','Flap pockets, wide-leg trousers']},
+ {id:'tiered-halter-dress-red',name:'Tiered Halter Dress',c:'Red',hex:'#d8141c',cat:'women',tag:'Dresses',img:'tiered-halter-red',sz:W,group:'tier',photos:['shoot-32','shoot-35','shoot-36'],
+  d:'The tiered halter in fiery red: a buttoned halter bodice over five cascading tiers that swing as you move.',det:['Halter neck','Buttoned fitted bodice','Five-tier maxi skirt']},
  {id:'print-maxi-dress',name:'High-Neck Print Maxi Dress',c:'Tropical floral',hex:'linear-gradient(135deg,#e8318a,#2aa6c8 50%,#f2c230)',cat:'women',tag:'New In',img:'print-maxi-floral',sz:W,photos:['photo-print-maxi-floral'],
   d:'A riot of pink, turquoise, violet and gold blooms on a fine pleated white ground. High funnel neck, long fitted sleeves and a skirt that flares gently to the floor.',det:['High funnel neck','Long fitted sleeves','Fine pleated print, floor-length A-line skirt']},
  {id:'three-piece-suit',name:'Three-Piece Suit',c:'Tan',hex:'#a8733f',cat:'men',tag:'3-Piece',img:'three-piece-tan',sz:M,photos:['photo-three-piece-tan','photo-three-piece-tan-2'],
@@ -205,7 +223,7 @@ const P=[
   d:'A single-button ivory blazer with wide-leg pleated trousers, styled over a satin camisole. Polished from the office to the evening.',det:['Single-button blazer with flap pockets','High-waist wide-leg trousers','Styled with satin cami']},
  {id:'floral-wrap-maxi',name:'Floral Wrap Maxi Dress',c:'Navy floral',hex:'#22305a',cat:'women',tag:'Maxi',img:'floral-maxi-navy',sz:W,
   d:'Bold ivory blooms on deep navy. A deep V wrap bodice, a fitted waist and a full skirt that falls to the floor.',det:['V-neck wrap bodice','Sleeveless','Floor-length full skirt']},
- {id:'tiered-halter-dress',name:'Tiered Halter Dress',c:'Blush pink',hex:'#e48fbd',cat:'women',tag:'Dresses',img:'tiered-halter-blush',sz:W,photos:['photo-dress'],
+ {id:'tiered-halter-dress',name:'Tiered Halter Dress',c:'Blush pink',hex:'#e48fbd',cat:'women',tag:'Dresses',img:'tiered-halter-blush',sz:W,group:'tier',photos:['photo-dress','shoot-36'],
   d:'A buttoned halter bodice over five cascading tiers that move with every step. Soft and feminine, from garden lunch to evening out.',det:['Halter neck','Five-button fitted bodice','Five-tier maxi skirt']},
  {id:'collar-waistcoat-set',name:'Collar Waistcoat Set',c:'Red',hex:'#b3122e',cat:'women',tag:'Sets',img:'collar-set-red',sz:W,photos:['photo-collar-set-red'],
   d:'A sleeveless red waistcoat with a wide white shawl collar, jewelled buttons and a skinny belt at the waist, over matching wide-leg trousers. Sharp for the office, bold for the celebration.',det:['Wide white shawl collar','Jewelled buttons and skinny belt','Flap pockets, wide-leg trousers']},
@@ -216,10 +234,15 @@ const by=id=>P.find(p=>p.id===id);
 const SLIDES=[
  {h:'NOW OPEN',s:'JanJam Online & Physical Stores',b:['New In','Dresses'],p:['satin-wrap-dress','pleated-halter-maxi']},
  {h:'JUST IN',s:'Chitungwiza, Thursday to Sunday',b:['Just In','Sets'],p:['striped-shirt-skirt-set','collar-waistcoat-set']},
+ {h:'BLACK TIE',s:'Dressed for the evening',b:['Satin','Tuxedo'],p:['satin-shirt-trouser-set','tuxedo']},
  {h:'SUITS',s:'Authentic style for real men',b:['Black','Camel'],p:['double-breasted-suit-black','double-breasted-suit-camel']},
+ {h:'THE TERRACE',s:'Linen, leopard and sunshine',b:['Leopard','Linen'],p:['leopard-midi-dress','linen-three-piece']},
  {h:'NEW SEASON',s:'The Grange, open every day',b:['Sets','Maxi'],p:['tailored-trouser-set','floral-wrap-maxi']},
+ {h:'PINSTRIPE',s:'Stripes for him and her',b:['Sets','Pinstripe'],p:['stripe-shirt-shorts-set','pinstripe-suit']},
  {h:'COLOUR & CUT',s:'Authentic style for real men',b:['Print','3-Piece'],p:['print-maxi-dress','three-piece-suit']},
- {h:'THE EDIT',s:'Made to be noticed',b:['Dresses','Men'],p:['tiered-halter-dress','studded-suit']}
+ {h:'RED & BLACK',s:'Authentic style for real men',b:['Sets','Chenille'],p:['gold-button-waistcoat-set','chenille-three-piece']},
+ {h:'TIERED',s:'One dress, two moods',b:['Red','Pink'],p:['tiered-halter-dress-red','tiered-halter-dress']},
+ {h:'STATEMENT',s:'Made to be noticed',b:['Men',''],p:['studded-suit']}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const V=document.getElementById('view');
